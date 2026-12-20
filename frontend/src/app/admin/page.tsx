@@ -215,7 +215,7 @@ export default function AdminOverviewPage() {
                 href="/admin/cms"
                 className="inline-flex items-center gap-1 text-xs font-bold text-brand-olive hover:underline pt-1"
               >
-                Manage CMS &amp; llms.txt <ArrowRight className="h-3.5 w-3.5" />
+                Manage Content &amp; Estimator <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

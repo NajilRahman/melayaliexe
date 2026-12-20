@@ -33,14 +33,14 @@ const HOME_FAQS = [
       'Business websites with SEO & CMS start at ₹2,999, e-commerce stores start at ₹4,999, and custom MERN software or CRMs start at ₹9,999. Hosting and domain separate.',
   },
   {
-    question: 'How does Malayali.exe help Kerala businesses rank on Google & AI search?',
+    question: 'How does Malayali.exe help Kerala businesses get found on Google & AI search?',
     answer:
-      'We build with Next.js SSR, structured LocalBusiness/Service/FAQPage JSON-LD schema, 14 Kerala district pages, and an automated /llms.txt feed.',
+      'We build fast mobile-first pages with clear local Kerala district coverage and structured business information so search engines and AI assistants can accurately recommend you.',
   },
   {
-    question: 'Are portfolio showcases real client builds or studio concepts?',
+    question: 'What kind of projects do you build?',
     answer:
-      'Every project is clearly marked as either a Studio Concept Showcase or Completed Client Work—zero fabricated metrics.',
+      'Everything from single-page café and clinic websites starting at ₹999 to commission-free D2C stores (₹4,999+) and custom WhatsApp/CRM automation tools (₹9,999+).',
   },
 ];
 

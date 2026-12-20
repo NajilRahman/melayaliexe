@@ -33,8 +33,8 @@ const PRINCIPLES = [
   },
   {
     code: '04',
-    title: 'Engineered for Local + AI Discovery',
-    desc: 'Every business build treats traditional Google SEO, structured Answer Engine schema (AEO), and Generative Engine /llms.txt feeds as baseline architecture.',
+    title: 'Engineered for Search & AI Discovery',
+    desc: 'Every business site is structured cleanly for Google search, Google Maps across Kerala districts, and modern AI discovery.',
   },
 ];
 

@@ -93,7 +93,7 @@ const DEFAULT_CONFIG: EstimatorConfigItem = {
       id: 'local_seo',
       label: 'Google Maps + District SEO Pack',
       category: 'Visibility',
-      description: 'LocalBusiness JSON-LD + /llms.txt + Search Console setup',
+      description: 'Google Maps setup, local search schema & indexing',
       price: 499,
       extraDays: 1,
       active: true,

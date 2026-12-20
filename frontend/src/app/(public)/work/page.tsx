@@ -23,14 +23,13 @@ export default async function WorkPage() {
       <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
-            SELECTED WORK • PORTFOLIO &amp; PROTOTYPES
+            SELECTED WORK
           </div>
           <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
             Crafted across desktop, tablet &amp; mobile.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-2xl leading-relaxed">
-            Studio Concept Prototypes and internal production systems built for speed and
-            conversion.
+            Selected concepts and custom web applications designed for speed and conversion.
           </p>
         </div>
       </section>

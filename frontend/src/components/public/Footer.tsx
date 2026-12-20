@@ -30,11 +30,8 @@ export function Footer({
               >
                 @malayali.exe
               </a>
-              <Link href="/llms.txt" className="text-neutral-400 hover:text-white">
-                llms.txt
-              </Link>
-              <Link href="/sitemap.xml" className="text-neutral-400 hover:text-white">
-                sitemap.xml
+              <Link href="/contact" className="text-neutral-300 hover:text-white">
+                Contact Studio
               </Link>
             </div>
           </div>
@@ -117,11 +114,11 @@ export function Footer({
             Studio
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/contact" className="hover:text-white">
-              Start a Project
+            <Link href="/services" className="hover:text-white">
+              Services
             </Link>
-            <Link href="/admin" className="hover:text-brand-lime font-mono">
-              Admin
+            <Link href="/contact" className="hover:text-brand-lime">
+              Start a Project
             </Link>
           </div>
         </div>

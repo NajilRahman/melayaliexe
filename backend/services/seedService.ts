@@ -880,7 +880,7 @@ const CONCEPT_PROJECTS_SEED = [
   {
     slug: 'kochi-bean-co-cafe-concept',
     title: 'Kochi Bean Co. — Specialty Cafe & Table Flow Concept',
-    clientName: 'Studio Concept Prototype',
+    clientName: 'Studio Showcase',
     district: 'Kochi, Ernakulam',
     industry: 'Hospitality & Cafes',
     category: 'Websites',
@@ -899,12 +899,12 @@ const CONCEPT_PROJECTS_SEED = [
     challenge:
       'Independent cafes often rely solely on Instagram Stories for menus and timings, causing tourists and local office-goers to drop off when searching Google Maps.',
     designApproach:
-      'High-contrast dark teak and warm cream visual framing paired with Syne display headings, scannable menu cards, and an uncluttered sticky reservation bar.',
+      'High-contrast dark teak and warm cream visual framing paired with crisp Plus Jakarta Sans headings, scannable menu cards, and an uncluttered sticky reservation bar.',
     developmentApproach:
       'Static Next.js App Router layout with WebP image optimization, Restaurant JSON-LD schema, and zero-latency WhatsApp deep-linking.',
     solution:
       'A fast, mobile-first digital storefront blueprint ready to launch in 1–3 days under the Starter.exe architecture.',
-    outcomeMetric: 'Concept Prototype • 1–3 Day Build Blueprint',
+    outcomeMetric: '1–3 Day Launch Blueprint',
     actualOutcomes: [],
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Restaurant Schema', 'WhatsApp Flow'],
     accentLabel: 'Concept Showcase',
@@ -914,7 +914,7 @@ const CONCEPT_PROJECTS_SEED = [
   {
     slug: 'thrissur-dental-care-concept',
     title: 'Arogyam Dental — Clinic UX & Appointment Concept',
-    clientName: 'Studio Concept Prototype',
+    clientName: 'Studio Showcase',
     district: 'Thrissur',
     industry: 'Healthcare & Clinics',
     category: 'UI/UX',
@@ -938,7 +938,7 @@ const CONCEPT_PROJECTS_SEED = [
       'Dynamic Next.js + Express CMS template allowing clinic staff to adjust consulting hours and service descriptions without developer intervention.',
     solution:
       'A reusable healthcare web & UX system demonstrating how local Kerala clinics can own their patient acquisition funnel.',
-    outcomeMetric: 'Concept Prototype • Clinic UX System',
+    outcomeMetric: 'Clinic UX & Booking Flow',
     actualOutcomes: [],
     techStack: ['Next.js', 'Framer Motion', 'Express CMS', 'MedicalClinic Schema'],
     accentLabel: 'Concept Showcase',
@@ -948,7 +948,7 @@ const CONCEPT_PROJECTS_SEED = [
   {
     slug: 'alappuzha-backwater-resort-concept',
     title: 'Backwater Breeze — Direct Resort & Houseboat Concept',
-    clientName: 'Studio Concept Prototype',
+    clientName: 'Studio Showcase',
     district: 'Alappuzha',
     industry: 'Hospitality & Tourism',
     category: 'Websites',
@@ -972,7 +972,7 @@ const CONCEPT_PROJECTS_SEED = [
       'Next.js ISR pages with LodgingBusiness schema, multi-currency clarity, and direct lead storage inside the Malayali.exe CRM.',
     solution:
       'A direct-booking hospitality blueprint designed for Alappuzha, Wayanad, and Munnar property owners.',
-    outcomeMetric: 'Concept Prototype • Hospitality Blueprint',
+    outcomeMetric: 'Direct Hospitality Booking',
     actualOutcomes: [],
     techStack: ['Next.js', 'Tailwind CSS', 'LodgingBusiness Schema', 'Lead CRM'],
     accentLabel: 'Concept Showcase',
@@ -982,7 +982,7 @@ const CONCEPT_PROJECTS_SEED = [
   {
     slug: 'malabar-spice-d2c-concept',
     title: 'Malabar Spice Pantry — D2C Storefront & UPI Concept',
-    clientName: 'Studio Concept Prototype',
+    clientName: 'Studio Showcase',
     district: 'Kozhikode',
     industry: 'Food & D2C Retail',
     category: 'E-commerce',
@@ -1006,7 +1006,7 @@ const CONCEPT_PROJECTS_SEED = [
       'Next.js storefront paired with Express/MongoDB inventory models, Razorpay order verification webhooks, and WhatsApp order summaries.',
     solution:
       'A commission-free D2C commerce architecture starting under the Commerce.exe package.',
-    outcomeMetric: 'Concept Prototype • D2C UPI Flow',
+    outcomeMetric: 'Zero-Commission D2C Store',
     actualOutcomes: [],
     techStack: ['Next.js', 'MongoDB', 'Express.js', 'Razorpay UPI', 'Product Schema'],
     accentLabel: 'Concept Showcase',
@@ -1496,7 +1496,7 @@ export async function ensureSeeded(forceRefreshContent = false): Promise<void> {
           id: 'local_seo',
           label: 'Google Maps + District SEO Pack',
           category: 'Visibility',
-          description: 'LocalBusiness JSON-LD + /llms.txt + Search Console setup',
+          description: 'Google Maps setup, local search schema & indexing',
           price: 499,
           extraDays: 1,
           active: true,

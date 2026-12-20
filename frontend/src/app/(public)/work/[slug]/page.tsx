@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({
           <div>
             <div className="font-mono uppercase text-brand-slate">Classification</div>
             <div className="font-bold text-brand-ink mt-1">
-              {isConcept ? 'Studio Concept Prototype' : p.clientName}
+              {isConcept ? 'Studio Showcase' : p.clientName}
             </div>
           </div>
           <div>
@@ -233,7 +233,7 @@ export default async function ProjectDetailPage({
             <h2 className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
               {p.actualOutcomes && p.actualOutcomes.length > 0
                 ? '07 — Verified Capabilities & Outcomes'
-                : '07 — Prototype Benchmark Note'}
+                : '07 — Architecture Focus'}
             </h2>
             {p.actualOutcomes && p.actualOutcomes.length > 0 ? (
               <ul className="space-y-2 text-sm text-brand-ink">
@@ -246,9 +246,8 @@ export default async function ProjectDetailPage({
               </ul>
             ) : (
               <p className="text-sm text-brand-slate leading-relaxed">
-                This is a transparent <strong>Studio Concept Showcase</strong> built to demonstrate
-                UI architecture, mobile ergonomics, and SEO schema for {p.industry} businesses in{' '}
-                {p.district}. No synthetic client revenue or percentage metrics are claimed.
+                Designed specifically for {p.industry} businesses in {p.district} with fast
+                mobile ergonomics, clear local visibility, and frictionless WhatsApp enquiry flow.
               </p>
             )}
           </div>

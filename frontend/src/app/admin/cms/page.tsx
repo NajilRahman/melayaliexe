@@ -266,7 +266,7 @@ export default function AdminCmsPage() {
       openEditor({
         slug: 'new-case-study',
         title: 'New Concept Showcase',
-        clientName: 'Studio Concept Prototype',
+        clientName: 'Studio Showcase',
         district: 'Kochi, Ernakulam',
         industry: 'Hospitality & Retail',
         category: 'Websites',
@@ -281,7 +281,7 @@ export default function AdminCmsPage() {
         designApproach: 'Clean Plus Jakarta Sans typography & minimal layout.',
         developmentApproach: 'Next.js App Router + Express MVC + MongoDB.',
         solution: 'Summary of implementation.',
-        outcomeMetric: 'Concept Prototype • 1–3 Day Blueprint',
+        outcomeMetric: '1–3 Day Launch Blueprint',
         actualOutcomes: [],
         techStack: ['Next.js', 'Express', 'MongoDB'],
         liveUrl: '',
@@ -366,13 +366,6 @@ export default function AdminCmsPage() {
       subtitle="Full CRUD over Services, Portfolio, Kerala Districts, Guides, Estimator & Redirects"
       actions={
         <>
-          <a
-            href="/llms.txt"
-            target="_blank"
-            className="inline-flex items-center gap-1 rounded-full border border-brand-border bg-white px-3.5 py-2 text-xs font-mono font-bold hover:border-brand-olive"
-          >
-            /llms.txt <ExternalLink className="h-3 w-3" />
-          </a>
           <button
             type="button"
             onClick={() => void handleRevalidateSite()}

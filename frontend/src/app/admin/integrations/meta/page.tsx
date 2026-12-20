@@ -6,7 +6,6 @@ import {
   Copy,
   Check,
   RefreshCw,
-  Play,
   ShieldCheck,
   DownloadCloud,
   Loader2,
@@ -67,17 +66,6 @@ export default function MetaIntegrationPage() {
 
   const [newAccessToken, setNewAccessToken] = useState('');
   const [newAppSecret, setNewAppSecret] = useState('');
-
-  const [simForm, setSimForm] = useState({
-    name: 'Nandana Raj',
-    phone: '+91 98952 11408',
-    businessName: 'Varkala Cliff Stay',
-    district: 'Thiruvananthapuram',
-    formName: 'Malayali.exe ₹999 Website Lead Form',
-    campaignName: 'Kerala ₹999 Reels Dec',
-    platform: 'ig',
-  });
-  const [simulating, setSimulating] = useState(false);
 
   async function loadMeta() {
     setLoading(true);
@@ -162,24 +150,6 @@ export default function MetaIntegrationPage() {
     }
   }
 
-  async function handleSimulate(e: React.FormEvent) {
-    e.preventDefault();
-    setSimulating(true);
-    try {
-      const res = await clientApi<{ message: string; submittedAtIst: string }>(
-        '/admin/meta/simulate',
-        {
-          method: 'POST',
-          body: JSON.stringify(simForm),
-        }
-      );
-      setStatusMsg(`${res.message} (${res.submittedAtIst})`);
-      await loadMeta();
-    } finally {
-      setSimulating(false);
-    }
-  }
-
   function addCustomFormRow() {
     if (!config) return;
     setConfig({
@@ -204,7 +174,7 @@ export default function MetaIntegrationPage() {
   return (
     <AdminShell
       title="Meta Lead Ads & CAPI Integration"
-      subtitle="Link Facebook & Instagram Instant Forms, capture exact submission times & test webhooks"
+      subtitle="Link Facebook & Instagram Instant Forms and monitor live webhook submissions"
       actions={
         <button
           type="button"
@@ -272,12 +242,10 @@ export default function MetaIntegrationPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12">
-            {/* Left: Credentials & Forms */}
-            <form
-              onSubmit={handleSaveConfig}
-              className="lg:col-span-7 clay-card rounded-[28px] p-6 space-y-5"
-            >
+          <form
+            onSubmit={handleSaveConfig}
+            className="clay-card rounded-[28px] p-6 space-y-5"
+          >
               <div className="flex items-center gap-2 border-b border-brand-border pb-3">
                 <ShieldCheck className="h-5 w-5 text-brand-olive" />
                 <h2 className="text-base font-bold">2. Page Credentials &amp; Conversions API</h2>
@@ -457,88 +425,11 @@ export default function MetaIntegrationPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-full bg-brand-void py-3 text-xs font-bold text-brand-lime hover:bg-neutral-900"
+                className="clay-lime clay-press w-full rounded-2xl py-3 text-xs font-extrabold"
               >
                 {saving ? 'Encrypting & Saving...' : 'Save Meta Configuration'}
               </button>
-            </form>
-
-            {/* Right: Live Simulator */}
-            <div className="lg:col-span-5 space-y-6">
-              <form
-                onSubmit={handleSimulate}
-                className="clay-card rounded-[28px] p-6 space-y-4"
-              >
-                <div className="flex items-center gap-2 border-b border-brand-border pb-3">
-                  <Play className="h-4 w-4 text-brand-olive" />
-                  <h2 className="text-base font-bold">3. Test Lead Form Simulator</h2>
-                </div>
-                <p className="text-xs text-brand-slate">
-                  Simulate an Instagram/Facebook Instant Form submission right now to verify exact
-                  IST timestamp logging and CRM routing before launching live ads.
-                </p>
-
-                <div className="space-y-3 text-xs">
-                  <input
-                    type="text"
-                    required
-                    value={simForm.name}
-                    onChange={(e) => setSimForm({ ...simForm, name: e.target.value })}
-                    placeholder="Lead Name"
-                    className="w-full rounded-xl border border-brand-border px-3 py-2"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    value={simForm.phone}
-                    onChange={(e) => setSimForm({ ...simForm, phone: e.target.value })}
-                    placeholder="Phone"
-                    className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
-                  />
-                  <input
-                    type="text"
-                    value={simForm.businessName}
-                    onChange={(e) => setSimForm({ ...simForm, businessName: e.target.value })}
-                    placeholder="Business Name"
-                    className="w-full rounded-xl border border-brand-border px-3 py-2"
-                  />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      value={simForm.district}
-                      onChange={(e) => setSimForm({ ...simForm, district: e.target.value })}
-                      placeholder="District"
-                      className="rounded-xl border border-brand-border px-3 py-2"
-                    />
-                    <select
-                      value={simForm.platform}
-                      onChange={(e) => setSimForm({ ...simForm, platform: e.target.value })}
-                      className="rounded-xl border border-brand-border px-3 py-2 bg-white"
-                    >
-                      <option value="ig">Instagram (ig)</option>
-                      <option value="fb">Facebook (fb)</option>
-                    </select>
-                  </div>
-                  <input
-                    type="text"
-                    value={simForm.campaignName}
-                    onChange={(e) => setSimForm({ ...simForm, campaignName: e.target.value })}
-                    placeholder="Campaign Name"
-                    className="w-full rounded-xl border border-brand-border px-3 py-2"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={simulating}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand-tint border border-brand-olive/40 py-2.5 text-xs font-bold text-brand-olive hover:bg-brand-lime hover:text-brand-void transition-colors"
-                >
-                  {simulating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
-                  Simulate Meta Instant Form Lead
-                </button>
-              </form>
-            </div>
-          </div>
+          </form>
 
           {/* Webhook Logs Table */}
           <div className="clay-card rounded-[28px] overflow-hidden">

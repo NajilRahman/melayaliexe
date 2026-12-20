@@ -9,7 +9,7 @@ import { BrandLogo } from '@/components/public/BrandLogo';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@malayaliexe.in');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -64,6 +64,7 @@ export default function AdminLoginPage() {
               <input
                 type="email"
                 required
+                placeholder="admin@malayaliexe.in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-2xl border border-white/15 bg-black/35 px-4 py-3 text-sm text-white focus:border-brand-lime focus:outline-none shadow-inner"
@@ -97,11 +98,6 @@ export default function AdminLoginPage() {
               {loading ? 'Signing in...' : 'Launch Admin Panel'}
             </button>
           </form>
-
-          <div className="rounded-2xl bg-black/30 border border-white/10 p-3.5 text-[11px] font-mono text-neutral-400">
-            Default local seed: <span className="text-neutral-200">admin@malayaliexe.in</span> /{' '}
-            <span className="text-brand-lime">Malayali@2026!</span>
-          </div>
         </div>
       </div>
     </div>
