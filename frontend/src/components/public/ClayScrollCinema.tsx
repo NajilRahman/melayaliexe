@@ -11,10 +11,19 @@ import { LogoSpinner } from '@/components/ui/LogoSpinner';
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 384;
-const SEQUENCE_VERSION = '3';
+const SEQUENCE_VERSION = '4';
+
+type DeviceAspect = 'mobile' | 'desktop' | 'ultrawide';
 
 function padFrame(n: number): string {
   return String(n).padStart(3, '0');
+}
+
+function pickAspectFolder(w: number, h: number): DeviceAspect {
+  const ratio = w / Math.max(1, h - 60);
+  if (ratio < 0.9) return 'mobile';
+  if (ratio >= 1.92) return 'ultrawide';
+  return 'desktop';
 }
 
 function mapProgressToFrame(p: number, count: number): number {
@@ -37,46 +46,24 @@ function mapProgressToFrame(p: number, count: number): number {
 export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | null }) {
   const [vibe, setVibe] = useState<VibeMode>('en');
   const [activeBeat, setActiveBeat] = useState<0 | 1 | 2 | 3>(0);
-  const [progressPct, setProgressPct] = useState(0);
+  const [showScrollHint, setShowScrollHint] = useState(true);
   const [ready, setReady] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const framesRef = useRef<Array<HTMLImageElement | null>>([]);
-  const isCompactViewportRef = useRef(false);
+  const aspectModeRef = useRef<DeviceAspect>('desktop');
   const currentFloatFrameRef = useRef(0);
   const scrollProgressRef = useRef(0);
-  const pointerOffsetRef = useRef({ x: 0, y: 0 });
-  const rafPaintRef = useRef<number | null>(null);
 
-  const fallbackCopy = {
-    en: {
-      eyebrow: '01 • BEFORE GOING ONLINE',
-      headline: 'Websites & Software built for Kerala.',
-      subheadline:
-        'Static from ₹999 • Business ₹2,999 • Store ₹4,999 • Software ₹9,999. Hosting separate.',
-      ctaPrimary: 'Start a Project',
-    },
-    manglish: {
-      eyebrow: 'NAADAN VIBE • GLOBAL CODE',
-      headline: 'Chaya kudikkunna neram kondu business online aakkam.',
-      subheadline:
-        '₹999 static • ₹2,999 business • ₹4,999 store • ₹9,999 CRM. Hosting separate.',
-      ctaPrimary: 'Start Cheyyam',
-    },
-    ml: {
-      eyebrow: 'കേരളത്തിലെ ബിസിനസ്സുകൾക്കായി',
-      headline: 'നിങ്ങളുടെ ബിസിനസ്സിന് സ്മാർട്ട് ഡിജിറ്റൽ മുഖം.',
-      subheadline:
-        '₹999 മുതൽ സ്റ്റാറ്റിക് • ₹2,999 ബിസിനസ് • ₹4,999 ഇ-കൊമേഴ്‌സ് • ₹9,999 സോഫ്റ്റ്‌വെയർ.',
-      ctaPrimary: 'ഇപ്പോൾ തുടങ്ങൂ',
-    },
+  const fallbackHeadline = {
+    en: 'Websites & Software built for Kerala.',
+    manglish: 'Chaya neram kondu business online.',
+    ml: 'നിങ്ങളുടെ ബിസിനസ്സിന് ഡിജിറ്റൽ മുഖം.',
   };
 
-  const activeHeadline = settings?.heroCopy?.[vibe]?.headline || fallbackCopy[vibe].headline;
-  const activeSub = settings?.heroCopy?.[vibe]?.subheadline || fallbackCopy[vibe].subheadline;
-  const activeCta = settings?.heroCopy?.[vibe]?.ctaPrimary || fallbackCopy[vibe].ctaPrimary;
-  const activeEyebrow = settings?.heroCopy?.[vibe]?.badge || fallbackCopy[vibe].eyebrow;
+  const activeHeadline = settings?.heroCopy?.[vibe]?.headline || fallbackHeadline[vibe];
+  const activeCta = settings?.heroCopy?.[vibe]?.ctaPrimary || 'Start a Project';
 
   const findNearestLoaded = useCallback((idx: number): HTMLImageElement | null => {
     const arr = framesRef.current;
@@ -119,95 +106,59 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
       const nextImg = framesRef.current[ceilIdx];
 
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#0b0d0b';
+      ctx.fillStyle = '#090b09';
       ctx.fillRect(0, 0, targetW, targetH);
 
       if (!baseImg) return;
 
+      const mode = aspectModeRef.current;
       const p = scrollProgressRef.current;
-      const compact = isCompactViewportRef.current;
-      // Smooth zoom-out breathing margin toward end logo so outer green ring stays 100% inside viewport
       const zoomEase = Math.max(0, Math.min(1, (p - 0.72) / 0.24));
-      const centerFactor = Math.max(0, 1 - p / 0.78);
 
-      let drawnBox: { dx: number; dy: number; dw: number; dh: number } | null = null;
+      const drawFullScreen = (img: HTMLImageElement, alpha: number) => {
+        const iw = img.naturalWidth || (mode === 'mobile' ? 720 : mode === 'ultrawide' ? 1920 : 1280);
+        const ih = img.naturalHeight || (mode === 'mobile' ? 1280 : mode === 'ultrawide' ? 810 : 720);
 
-      const drawContained = (img: HTMLImageElement, alpha: number) => {
-        const iw = img.naturalWidth || (compact ? 720 : 1280);
-        const ih = img.naturalHeight || (compact ? 720 : 720);
+        const viewAspect = targetW / targetH;
+        const imgAspect = iw / ih;
+        const ratioDiff = Math.abs(viewAspect - imgAspect) / imgAspect;
 
-        // Safe "contain" scaling preserves 100% of owner, palm, map pin & final green ring on every aspect ratio
+        const coverScale = Math.max(targetW / iw, targetH / ih);
         const containScale = Math.min(targetW / iw, targetH / ih);
-        const marginMultiplier = compact
-          ? 0.96 - 0.04 * zoomEase
-          : 0.98 - 0.1 * zoomEase;
-        const scale = containScale * marginMultiplier;
+
+        // Full-bleed edge-to-edge on matched devices; slight safe guard on tall finale ring or unusual windows
+        let scale = ratioDiff < 0.3 ? coverScale : containScale;
+        if (mode === 'desktop' && zoomEase > 0) {
+          // Ensure outer glowing ring on 16:9 laptops/desktops always stays inside vertical height
+          scale = Math.min(scale, (targetH / ih) * 0.98);
+        }
 
         const dw = iw * scale;
         const dh = ih * scale;
-
-        // Slight right bias only on wide desktop screens when left copy sits visible
-        const biasX = !compact ? targetW * 0.03 * centerFactor : 0;
-        const px = !compact ? pointerOffsetRef.current.x * 8 * dpr * centerFactor : 0;
-        const py = !compact ? pointerOffsetRef.current.y * 5 * dpr * centerFactor : 0;
-
-        const dx = (targetW - dw) / 2 + biasX + px;
-        const dy = (targetH - dh) / 2 + py;
-        drawnBox = { dx, dy, dw, dh };
+        const dx = (targetW - dw) / 2;
+        const dy = (targetH - dh) / 2;
 
         ctx.globalAlpha = alpha;
         ctx.drawImage(img, dx, dy, dw, dh);
       };
 
-      drawContained(baseImg, 1);
+      drawFullScreen(baseImg, 1);
       if (
         ceilIdx !== floorIdx &&
         frac > 0.01 &&
         nextImg?.complete &&
         nextImg?.naturalWidth
       ) {
-        drawContained(nextImg, frac);
+        drawFullScreen(nextImg, frac);
       }
       ctx.globalAlpha = 1;
-
-      // Seamlessly dissolve all 4 edges of the drawn image box into #0b0d0b obsidian space
-      if (drawnBox) {
-        const { dx, dy, dw, dh } = drawnBox as { dx: number; dy: number; dw: number; dh: number };
-        const fx = dw * 0.09;
-        const fy = dh * 0.1;
-
-        const leftG = ctx.createLinearGradient(dx, 0, dx + fx, 0);
-        leftG.addColorStop(0, 'rgba(11,13,11,1)');
-        leftG.addColorStop(1, 'rgba(11,13,11,0)');
-        ctx.fillStyle = leftG;
-        ctx.fillRect(dx - 2, dy - 2, fx + 2, dh + 4);
-
-        const rightG = ctx.createLinearGradient(dx + dw - fx, 0, dx + dw, 0);
-        rightG.addColorStop(0, 'rgba(11,13,11,0)');
-        rightG.addColorStop(1, 'rgba(11,13,11,1)');
-        ctx.fillStyle = rightG;
-        ctx.fillRect(dx + dw - fx, dy - 2, fx + 2, dh + 4);
-
-        const topG = ctx.createLinearGradient(0, dy, 0, dy + fy);
-        topG.addColorStop(0, 'rgba(11,13,11,1)');
-        topG.addColorStop(1, 'rgba(11,13,11,0)');
-        ctx.fillStyle = topG;
-        ctx.fillRect(dx - 2, dy - 2, dw + 4, fy + 2);
-
-        const botG = ctx.createLinearGradient(0, dy + dh - fy, 0, dy + dh);
-        botG.addColorStop(0, 'rgba(11,13,11,0)');
-        botG.addColorStop(1, 'rgba(11,13,11,1)');
-        ctx.fillStyle = botG;
-        ctx.fillRect(dx - 2, dy + dh - fy, dw + 4, fy + 2);
-      }
     },
     [findNearestLoaded]
   );
 
   useEffect(() => {
-    const compact = window.innerWidth < 1024;
-    isCompactViewportRef.current = compact;
-    const folder = compact ? 'mobile' : 'desktop';
+    const mode = pickAspectFolder(window.innerWidth, window.innerHeight);
+    aspectModeRef.current = mode;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const imgs: Array<HTMLImageElement | null> = new Array(TOTAL_FRAMES).fill(null);
@@ -234,18 +185,16 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
           resolve();
         };
         img.onerror = () => resolve();
-        img.src = `/sequences/clay-hero/${folder}/frame_${padFrame(i + 1)}.webp?v=${SEQUENCE_VERSION}`;
+        img.src = `/sequences/clay-hero/${mode}/frame_${padFrame(i + 1)}.webp?v=${SEQUENCE_VERSION}`;
       });
 
     const tier1 = Array.from(
       new Set([0, 44, 72, 116, 152, 192, 240, 288, 336, TOTAL_FRAMES - 1])
     );
-
     const tier2: number[] = [];
     for (let i = 0; i < TOTAL_FRAMES; i += 4) {
       if (!tier1.includes(i)) tier2.push(i);
     }
-
     const loadedSet = new Set([...tier1, ...tier2]);
     const tier3: number[] = [];
     for (let i = 0; i < TOTAL_FRAMES; i++) {
@@ -258,7 +207,7 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
         scrollProgressRef.current = 1;
         currentFloatFrameRef.current = TOTAL_FRAMES - 1;
         setActiveBeat(3);
-        setProgressPct(100);
+        setShowScrollHint(false);
         return;
       }
 
@@ -271,7 +220,6 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
         if (cancelled) break;
         await Promise.all(tier2.slice(start, start + 10).map(loadIndex));
       }
-
       for (let start = 0; start < tier3.length; start += 12) {
         if (cancelled) break;
         await Promise.all(tier3.slice(start, start + 12).map(loadIndex));
@@ -282,7 +230,6 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
     const ro =
       canvasEl && typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
-            isCompactViewportRef.current = window.innerWidth < 1024;
             drawFrame(currentFloatFrameRef.current);
           })
         : null;
@@ -312,26 +259,28 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
       currentFloatFrameRef.current = targetFrame;
       drawFrame(targetFrame);
 
-      setProgressPct(Math.round(p * 100));
+      if (p > 0.04) setShowScrollHint(false);
+      else setShowScrollHint(true);
+
       const nextBeat: 0 | 1 | 2 | 3 =
-        p < 0.24 ? 0 : p < 0.56 ? 1 : p < 0.78 ? 2 : 3;
+        p < 0.24 ? 0 : p < 0.56 ? 1 : p < 0.76 ? 2 : 3;
       setActiveBeat(nextBeat);
     };
 
     const pinStart = () => {
       const header = document.querySelector('header');
-      const h = header ? Math.round(header.getBoundingClientRect().height) : 65;
+      const h = header ? Math.round(header.getBoundingClientRect().height) : 60;
       return `top ${h}px`;
     };
 
-    mm.add('(min-width: 1024px)', () => {
+    mm.add('(min-width: 768px)', () => {
       gsap.to(playhead, {
         progress: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: pinStart,
-          end: '+=2900',
+          end: '+=2700',
           pin: true,
           scrub: 0.55,
           anticipatePin: 1,
@@ -341,14 +290,14 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
       });
     });
 
-    mm.add('(max-width: 1023px)', () => {
+    mm.add('(max-width: 767px)', () => {
       gsap.to(playhead, {
         progress: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: pinStart,
-          end: '+=1850',
+          end: '+=1900',
           pin: true,
           scrub: 0.45,
           anticipatePin: 1,
@@ -365,255 +314,111 @@ export function ClayScrollCinema({ settings }: { settings?: SiteSettingsItem | n
     };
   }, [drawFrame]);
 
-  function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
-    if (isCompactViewportRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    pointerOffsetRef.current = { x: -nx, y: -ny };
-    if (rafPaintRef.current) cancelAnimationFrame(rafPaintRef.current);
-    rafPaintRef.current = requestAnimationFrame(() => {
-      drawFrame(currentFloatFrameRef.current);
-    });
-  }
-
-  function jumpToBeat(beat: 0 | 1 | 2 | 3) {
-    const section = sectionRef.current;
-    if (!section) return;
-    const st = ScrollTrigger.getAll().find((t) => t.trigger === section);
-    if (!st) return;
-    const targetProgress =
-      beat === 0 ? 0.01 : beat === 1 ? 0.36 : beat === 2 ? 0.65 : 0.96;
-    const targetY = st.start + (st.end - st.start) * targetProgress;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
-  }
-
   const beatTitle =
     activeBeat === 0
       ? activeHeadline
       : activeBeat === 1
-        ? 'Turn quiet shops into busy storefronts.'
-        : 'Sip your chaya while sales roll in.';
-
-  const beatCopy =
-    activeBeat === 0
-      ? activeSub
-      : activeBeat === 1
-        ? 'Sub-1.5s Next.js websites, Google Maps discovery & direct WhatsApp order flow built for Kerala.'
-        : 'Starter ₹999 • Business SEO ₹2,999 • E-Commerce ₹4,999 • Custom CRM ₹9,999.';
+        ? 'Quiet shops to busy storefronts.'
+        : 'Orders roll in. Chaya stays hot.';
 
   return (
     <section
       ref={sectionRef}
-      onPointerMove={handlePointerMove}
-      className="relative h-[calc(100svh-65px)] min-h-[540px] max-h-[920px] w-full overflow-hidden bg-[#0b0d0b] text-white border-b border-white/10 flex flex-col justify-between"
+      className="relative h-[calc(100svh-58px)] sm:h-[calc(100svh-64px)] min-h-[520px] w-full overflow-hidden bg-[#090b09] text-white"
     >
-      {/* DESKTOP LAYER (>=1024px): Full-stage edge-blended canvas + compact left obsidian text column */}
+      {/* Pre-hydration fallback matched per device portrait vs widescreen */}
+      <img
+        src={`/sequences/clay-hero/mobile/frame_001.webp?v=${SEQUENCE_VERSION}`}
+        alt=""
+        aria-hidden="true"
+        className={`md:hidden pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
+          ready ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+      <img
+        src={`/sequences/clay-hero/desktop/frame_001.webp?v=${SEQUENCE_VERSION}`}
+        alt=""
+        aria-hidden="true"
+        className={`hidden md:block pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
+          ready ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+
+      {/* Full-Bleed Canvas Video Stage (100% width x 100% height edge-to-edge) */}
+      <canvas
+        ref={canvasRef}
+        aria-label="Kerala clay shop owner transformation video"
+        className="absolute inset-0 h-full w-full block"
+      />
+
+      {/* Subtle Bottom Edge Scrim only when text is shown (disappears cleanly on logo finale) */}
       <div
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-0"
-        style={{
-          WebkitMaskImage:
-            'radial-gradient(ellipse 96% 94% at 50% 50%, #000 84%, transparent 100%)',
-          maskImage:
-            'radial-gradient(ellipse 96% 94% at 50% 50%, #000 84%, transparent 100%)',
-        }}
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-opacity duration-500 ${
+          activeBeat === 3 ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+
+      {/* Minimal Top-Right Language Switcher Only (No Top Banners or Pills) */}
+      <div
+        className={`absolute top-3 right-3 sm:top-5 sm:right-6 z-20 flex items-center gap-2 transition-opacity duration-300 ${
+          activeBeat === 3 ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
       >
-        <img
-          src={`/sequences/clay-hero/desktop/frame_001.webp?v=${SEQUENCE_VERSION}`}
-          alt=""
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${
-            ready ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
-      </div>
-
-      {/* Top HUD Bar (Never overlaps visual stage) */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl shrink-0 px-4 pt-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          {!ready ? <LogoSpinner size="xs" tone="dark" /> : null}
-          <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-300">
-            {activeBeat === 0
-              ? activeEyebrow
-              : activeBeat === 1
-                ? '02 • FOUND ON GOOGLE & MAPS'
-                : activeBeat === 2
-                  ? '03 • ORDERS & WHATSAPP FLOW'
-                  : '04 • MALAYALI.EXE STUDIO'}
-          </p>
-        </div>
-
+        {!ready ? <LogoSpinner size="xs" tone="dark" /> : null}
         <div
-          className="inline-flex items-center rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-1 text-[11px] sm:text-xs"
+          className="inline-flex items-center rounded-xl bg-black/50 backdrop-blur-md border border-white/15 p-0.5 text-[10px] sm:text-[11px]"
           role="group"
-          aria-label="Language switcher"
+          aria-label="Language toggle"
         >
-          {(['en', 'manglish', 'ml'] as VibeMode[]).map((mode) => (
+          {(['en', 'ml'] as VibeMode[]).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setVibe(mode)}
-              className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
+              className={`rounded-lg px-2 py-0.5 font-semibold transition-colors ${
                 vibe === mode
                   ? 'bg-brand-lime text-brand-void font-bold'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
-              {mode === 'en' ? 'English' : mode === 'manglish' ? 'Manglish' : 'മലയാളം'}
+              {mode === 'en' ? 'EN' : 'മലയാളം'}
             </button>
           ))}
         </div>
       </div>
 
-      {/* SHARED INTERACTIVE CANVAS STAGE
-          - On <1024px (Phones & Portrait Tablets): Clean centered dedicated stage between Top HUD & Bottom Dock (0% text overlap)
-          - On >=1024px (Desktop): Full-screen backdrop beneath compact left column */}
-      <div className="relative flex-1 min-h-0 w-full flex items-center justify-center lg:static lg:flex-none">
-        <div
-          className="relative h-full w-full lg:absolute lg:inset-0"
-          style={{
-            WebkitMaskImage:
-              'radial-gradient(ellipse 96% 94% at 50% 50%, #000 84%, transparent 100%)',
-            maskImage:
-              'radial-gradient(ellipse 96% 94% at 50% 50%, #000 84%, transparent 100%)',
-          }}
-        >
-          <img
-            src={`/sequences/clay-hero/mobile/frame_001.webp?v=${SEQUENCE_VERSION}`}
-            alt=""
-            aria-hidden="true"
-            className={`lg:hidden pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${
-              ready ? 'opacity-0' : 'opacity-100'
-            }`}
-          />
-          <canvas
-            ref={canvasRef}
-            aria-label="Interactive clay animation showing a Kerala shop owner growing from zero sales to booming online orders with Malayali.exe"
-            className="absolute inset-0 h-full w-full block"
-          />
-        </div>
-
-        {/* Left edge vignette ONLY on Desktop Beats 0-2 so compact left text pops over empty dark ground */}
-        <div
-          aria-hidden="true"
-          className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-            activeBeat === 3
-              ? 'opacity-0'
-              : 'opacity-100 bg-[linear-gradient(90deg,rgba(11,13,11,0.90)_0%,rgba(11,13,11,0.52)_28%,rgba(11,13,11,0)_44%)]'
-          }`}
-        />
-      </div>
-
-      {/* EDITORIAL STORY OVERLAY + BOTTOM SCRUBBER DOCK */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl shrink-0 px-4 pb-4 pt-2 sm:px-6 lg:px-8 lg:flex-1 lg:flex lg:flex-col lg:justify-center lg:pb-8 lg:pointer-events-none">
-        {/* Desktop compact left column (strictly inside left 32% empty zone; fades out cleanly on Beat 3 center zoom)
-            Mobile/Tablet clean compact bottom panel below the visual frame */}
-        <div
-          className={`transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] lg:pointer-events-auto lg:max-w-[360px] xl:max-w-[410px] ${
-            activeBeat === 3
-              ? 'lg:opacity-0 lg:-translate-x-4 lg:pointer-events-none'
-              : 'lg:opacity-100 lg:translate-x-0'
-          }`}
-        >
-          {activeBeat === 3 ? (
-            <div className="lg:hidden pb-1 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono text-neutral-300">
-                Ready across Kerala.
-              </span>
-              <a
-                href="#estimator"
-                className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold"
-              >
-                Calculate Build Scope <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
+      {/* Whisper-Light Floating Overlay tucked cleanly near bottom-left corner so 88%+ of the video stays unobstructed */}
+      <div
+        className={`absolute z-20 bottom-4 left-4 right-16 sm:bottom-8 sm:left-8 sm:right-48 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          activeBeat === 3
+            ? 'opacity-0 translate-y-2 pointer-events-none'
+            : 'opacity-100 translate-y-0'
+        }`}
+      >
+        <div className="max-w-[260px] sm:max-w-sm lg:max-w-md space-y-2.5 sm:space-y-3">
+          {activeBeat === 0 ? (
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              {beatTitle}
+            </h1>
           ) : (
-            <div className="space-y-2.5 sm:space-y-3.5">
-              {activeBeat === 0 ? (
-                <h1 className="text-xl sm:text-3xl lg:text-[34px] xl:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-                  {beatTitle}
-                </h1>
-              ) : (
-                <h2 className="text-xl sm:text-3xl lg:text-[34px] xl:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-                  {beatTitle}
-                </h2>
-              )}
-
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-[360px] line-clamp-2 sm:line-clamp-none">
-                {beatCopy}
-              </p>
-
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href={activeBeat === 1 ? '/work' : activeBeat === 2 ? '#estimator' : '/contact'}
-                  className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-extrabold"
-                >
-                  {activeBeat === 0
-                    ? activeCta
-                    : activeBeat === 1
-                      ? 'Explore Concepts'
-                      : 'Calculate Scope'}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <a
-                  href={activeBeat === 0 ? '#estimator' : activeBeat === 1 ? '/process' : '#services'}
-                  className="clay-btn-secondary-dark clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold hover:text-brand-lime"
-                >
-                  {activeBeat === 0
-                    ? 'Estimate Build'
-                    : activeBeat === 1
-                      ? '6-Step Process'
-                      : 'Packages'}
-                </a>
-              </div>
-            </div>
+            <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              {beatTitle}
+            </h2>
           )}
-        </div>
 
-        {/* Bottom Scrubber Pills (Clears floating WhatsApp Us button on both mobile & desktop) */}
-        <div className="mt-3 pt-2 border-t border-white/10 lg:border-none lg:mt-0 lg:pt-0 lg:absolute lg:bottom-6 lg:left-8 lg:right-8 flex flex-wrap items-center justify-between gap-2 pr-14 sm:pr-44 lg:pr-44 lg:pointer-events-auto">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {[
-              { id: 0 as const, label: '01 No Sales' },
-              { id: 1 as const, label: '02 Go Live' },
-              { id: 2 as const, label: '03 Happy' },
-              { id: 3 as const, label: '04 മലയാളി.exe' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => jumpToBeat(item.id)}
-                className={`rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-mono transition-colors border ${
-                  activeBeat === item.id
-                    ? 'bg-brand-lime text-brand-void border-brand-lime font-bold'
-                    : 'bg-black/60 text-neutral-300 border-white/15 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono text-neutral-400">
-            {activeBeat === 3 ? (
-              <a
-                href="#services"
-                className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold"
-              >
-                See Packages <ArrowDown className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <div className="flex items-center gap-3">
-                <div className="h-1.5 w-24 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-brand-lime transition-all duration-150"
-                    style={{ width: `${Math.max(8, progressPct)}%` }}
-                  />
-                </div>
-                <span className="inline-flex items-center gap-1 text-neutral-300">
-                  Scroll story <ArrowDown className="h-3 w-3 text-brand-lime" />
-                </span>
-              </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-extrabold"
+            >
+              {activeCta}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            {showScrollHint && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-neutral-300/90">
+                Scroll <ArrowDown className="h-3 w-3 text-brand-lime" />
+              </span>
             )}
           </div>
         </div>

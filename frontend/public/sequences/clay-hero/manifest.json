@@ -2,8 +2,10 @@
   "desktopCount": 384,
   "mobileCount": 384,
   "desktopResolution": "1280x720",
-  "mobileResolution": "720x720",
+  "mobileResolution": "720x1280",
   "edgeColor": "#030b02",
   "fps": 24,
-  "durationSeconds": 16.0
+  "durationSeconds": 16.0,
+  "ultrawideResolution": "1920x810",
+  "ultrawideCount": 384
 }
