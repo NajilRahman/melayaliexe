@@ -120,13 +120,13 @@ Development starts at ₹2,999. Domain names and managed hosting are billed tran
     features: [
       'Multi-page dynamic Next.js SEO architecture',
       'Built-in CMS & Lead Inbox Admin Panel',
-      'Full SEO + AEO + GEO Schema & /llms.txt feed',
+      'Google Search, Maps & AI discovery setup',
       'Meta Pixel & Google Analytics 4 setup',
       'Hosting & domain billed separately at actuals',
     ],
     deliverables: [
       'Dynamic business website + admin CMS',
-      'Google Search Console & Sitemap setup',
+      'Google Search Console indexing setup',
       'WhatsApp & contact form lead capture',
     ],
     technologies: ['Next.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JSON-LD'],
@@ -1030,7 +1030,7 @@ const CONCEPT_PROJECTS_SEED = [
     objectives: [
       'Unify Meta Instagram/Facebook Instant Form leads and website inquiries in one inbox',
       'Record exact IST submission timestamps and Speed-to-Lead response minutes',
-      'Provide full CMS editing across services, Kerala districts, and /llms.txt',
+      'Provide full CMS editing across services, Kerala districts & local SEO',
     ],
     challenge:
       'Small teams running Meta Ads lose high-intent prospects when leads remain trapped inside Ads Manager CSV downloads without instant alerts.',
@@ -1044,7 +1044,7 @@ const CONCEPT_PROJECTS_SEED = [
     actualOutcomes: [
       'Real-time Meta leadgen webhook + historical form backfill',
       'AES-256-GCM encrypted token persistence',
-      'Automated /llms.txt & 14-district SEO CMS synchronization',
+      'Automated 14-district SEO CMS synchronization',
     ],
     techStack: ['Next.js', 'Express MVC', 'MongoDB', 'Meta Graph API', 'Meta CAPI'],
     accentLabel: 'Live Reference Build',
@@ -1596,7 +1596,7 @@ Whether you run a growing venture near ${d.hubs.slice(0, 3).join(', ')} or serve
         },
         {
           question: `Can my ${d.city} business rank on Google and AI search like ChatGPT?`,
-          answer: `Yes. Every Malayali.exe Business.exe build includes clean technical SEO, local ${d.city} schema markup, FAQ answer blocks, and /llms.txt indexing.`,
+          answer: `Yes. Every Malayali.exe Business.exe build includes clean technical SEO, local ${d.city} business markup, FAQ answer blocks, and structured discovery setup.`,
         },
       ],
       metaTitle: `Web Design & Custom Software in ${d.city}, Kerala (From ₹999) | Malayali.exe`,
