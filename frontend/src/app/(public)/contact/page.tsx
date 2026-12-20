@@ -24,7 +24,7 @@ export default async function ContactPage() {
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-12 items-start">
         <div className="lg:col-span-5 space-y-6">
-          <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider font-bold text-brand-olive">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] font-bold text-brand-olive">
             START A PROJECT
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink">
@@ -67,7 +67,7 @@ export default async function ContactPage() {
             </a>
 
             <div className="clay-card-sm flex items-center gap-3.5 rounded-[24px] p-4">
-              <div className="clay-pill h-11 w-11 rounded-2xl text-brand-ink flex items-center justify-center shrink-0">
+              <div className="clay-stage h-11 w-11 rounded-2xl text-brand-ink flex items-center justify-center shrink-0">
                 <Mail className="h-5 w-5" />
               </div>
               <div>

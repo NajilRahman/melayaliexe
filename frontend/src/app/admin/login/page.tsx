@@ -35,22 +35,22 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#121512] text-white flex flex-col justify-center items-center px-4">
+    <div className="min-h-screen bg-[#141714] text-white flex flex-col justify-center items-center px-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <BrandLogo theme="dark" showSubtitle />
           <Link
             href="/"
-            className="clay-pill-dark clay-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-mono text-neutral-300 hover:text-brand-lime"
+            className="inline-flex items-center gap-1 text-xs font-mono text-neutral-400 hover:text-brand-lime"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Public Site
           </Link>
         </div>
 
-        <div className="clay-obsidian rounded-[34px] p-7 sm:p-8 space-y-5">
+        <div className="clay-obsidian rounded-[30px] p-7 sm:p-8 space-y-5">
           <div>
-            <div className="clay-pill-dark inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-mono text-brand-lime font-bold">
-              <Lock className="h-3.5 w-3.5" /> ADMIN.EXE ACCESS
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-brand-lime font-bold">
+              <Lock className="h-3.5 w-3.5" /> ADMIN ACCESS
             </div>
             <h1 className="mt-3 text-2xl font-extrabold">Sign in to CMS &amp; Meta CRM</h1>
             <p className="text-xs text-neutral-400 mt-1">
@@ -91,14 +91,14 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold disabled:opacity-60"
+              className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-extrabold disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {loading ? 'Signing in...' : 'Launch Admin Panel'}
             </button>
           </form>
 
-          <div className="clay-pill-dark rounded-2xl p-3.5 text-[11px] font-mono text-neutral-400">
+          <div className="rounded-2xl bg-black/30 border border-white/10 p-3.5 text-[11px] font-mono text-neutral-400">
             Default local seed: <span className="text-neutral-200">admin@malayaliexe.in</span> /{' '}
             <span className="text-brand-lime">Malayali@2026!</span>
           </div>

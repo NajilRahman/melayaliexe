@@ -55,10 +55,10 @@ export default async function StudioPage() {
 
   return (
     <>
-      <section className="bg-[#121512] text-white py-16 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-16 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="clay-pill-dark inline-block rounded-full px-4 py-1 text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
               STUDIO • INDEPENDENT DIGITAL ENGINEERING
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
@@ -108,16 +108,16 @@ export default async function StudioPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
             WORKING PRINCIPLES
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             {PRINCIPLES.map((p) => (
               <div
                 key={p.code}
-                className="clay-card clay-press rounded-[30px] p-6 space-y-2.5"
+                className="clay-card clay-press rounded-[28px] p-6 space-y-2.5"
               >
-                <div className="clay-tint inline-flex rounded-full px-3.5 py-0.5 text-xs font-mono font-bold text-brand-olive">
+                <div className="text-xs font-mono font-bold text-brand-olive">
                   {p.code}
                 </div>
                 <h3 className="text-xl font-extrabold text-brand-ink">{p.title}</h3>
@@ -128,8 +128,8 @@ export default async function StudioPage() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7 clay-card rounded-[32px] p-6 sm:p-8 space-y-5">
-            <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
+          <div className="lg:col-span-7 clay-card rounded-[28px] p-6 sm:p-8 space-y-5">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
               CORE TECHNOLOGY STACK
             </div>
             <h3 className="text-2xl font-extrabold text-brand-ink">
@@ -148,9 +148,9 @@ export default async function StudioPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 clay-obsidian rounded-[32px] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 clay-obsidian rounded-[30px] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="clay-pill-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-brand-lime font-semibold">
                 <MapPin className="h-3.5 w-3.5" /> Location &amp; Availability
               </div>
               <h3 className="text-2xl font-extrabold">
@@ -165,7 +165,7 @@ export default async function StudioPage() {
             <div className="space-y-3">
               <Link
                 href="/contact"
-                className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-extrabold"
+                className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-xs font-extrabold"
               >
                 Start a Conversation <ArrowRight className="h-4 w-4" />
               </Link>

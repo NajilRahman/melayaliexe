@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ProjectCategory } from '@/lib/types';
+import { ClayTiltSurface } from '@/components/motion/MotionPrimitives';
 
 export interface MockupScreenProps {
   brandName: string;
@@ -32,34 +33,30 @@ function MiniWebsiteScreen({
   return (
     <div
       className={`w-full h-full flex flex-col justify-between overflow-hidden ${
-        lightScreen ? 'bg-[#F8FAF4] text-[#111311]' : 'bg-[#121512] text-white'
+        lightScreen ? 'bg-[#F8FAF4] text-[#111311]' : 'bg-[#141714] text-white'
       }`}
     >
-      {/* Tactile Clay Browser Bar */}
+      {/* Clean Top Window Header */}
       <div
         className={`flex items-center justify-between px-3 py-1.5 text-[9px] font-mono border-b shrink-0 ${
           lightScreen
-            ? 'bg-white/90 border-neutral-200/80 text-neutral-500'
-            : 'bg-[#1C201C] border-white/10 text-neutral-400'
+            ? 'bg-white border-neutral-200 text-neutral-500'
+            : 'bg-[#1D201D] border-white/10 text-neutral-400'
         }`}
       >
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#FF6B6B] shadow-inner" />
-          <span className="h-2 w-2 rounded-full bg-[#FFD166] shadow-inner" />
-          <span className="h-2 w-2 rounded-full bg-[#C3F836] shadow-inner" />
+        <div className="flex items-center gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-neutral-400/50" />
+          <span className="h-1.5 w-1.5 rounded-full bg-neutral-400/40" />
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-lime/70" />
         </div>
         <div
-          className={`px-2.5 py-0.5 rounded-full text-[8px] font-semibold truncate max-w-[130px] sm:max-w-[180px] ${
-            lightScreen
-              ? 'bg-[#EEF2E8] text-neutral-600'
-              : 'bg-black/45 text-neutral-300 border border-white/5'
+          className={`px-2.5 py-0.5 rounded-md text-[8px] font-semibold truncate max-w-[130px] sm:max-w-[180px] ${
+            lightScreen ? 'bg-[#EEF2E8] text-neutral-600' : 'bg-black/35 text-neutral-300'
           }`}
         >
           {cleanDomain}
         </div>
-        <span className="text-[8px] font-bold text-[#090A09] bg-brand-lime px-2 py-0.5 rounded-full">
-          LIVE
-        </span>
+        <span className="text-[8px] font-bold text-brand-olive dark:text-brand-lime">IN</span>
       </div>
 
       {/* Mini Navbar */}
@@ -72,7 +69,7 @@ function MiniWebsiteScreen({
             <span key={item}>{item}</span>
           ))}
         </div>
-        <span className="rounded-full bg-brand-lime text-brand-void px-2.5 py-0.5 text-[8px] font-bold shadow-sm">
+        <span className="rounded-lg bg-brand-lime text-brand-void px-2.5 py-0.5 text-[8px] font-bold">
           {ctaLabel}
         </span>
       </div>
@@ -82,10 +79,8 @@ function MiniWebsiteScreen({
         <div className="col-span-6 space-y-1.5 sm:space-y-2 min-w-0">
           {tag && (
             <div
-              className={`inline-block rounded-full px-2 py-0.5 text-[7px] sm:text-[8px] font-mono uppercase tracking-wider truncate max-w-full ${
-                lightScreen
-                  ? 'bg-[#E9F7C2] text-brand-olive font-bold'
-                  : 'bg-white/10 text-brand-lime'
+              className={`text-[7px] sm:text-[8px] font-mono uppercase tracking-wider truncate ${
+                lightScreen ? 'text-brand-olive font-bold' : 'text-brand-lime/90'
               }`}
             >
               {tag}
@@ -94,27 +89,27 @@ function MiniWebsiteScreen({
           <div className="text-xs sm:text-base md:text-lg font-extrabold leading-[1.14] line-clamp-3">
             {headline}
           </div>
-          <div className="pt-0.5 flex items-center gap-1.5">
-            <span className="inline-block rounded-full bg-brand-lime text-brand-void px-3 py-1 text-[8px] sm:text-[9px] font-bold shadow-[0_4px_10px_rgba(195,248,54,0.35)]">
+          <div className="pt-0.5">
+            <span className="inline-block rounded-lg bg-brand-lime text-brand-void px-2.5 py-1 text-[8px] sm:text-[9px] font-bold">
               {ctaLabel}
             </span>
           </div>
         </div>
 
-        <div className="col-span-6 h-full max-h-28 sm:max-h-40 rounded-2xl overflow-hidden border-2 border-white/15 shadow-[0_10px_22px_rgba(0,0,0,0.28)]">
+        <div className="col-span-6 h-full max-h-28 sm:max-h-40 rounded-2xl overflow-hidden border border-white/15">
           <img src={image} alt={brandName} className="w-full h-full object-cover" />
         </div>
       </div>
 
-      {/* Bottom Mini Clay Pills */}
+      {/* Clean Bottom Mini Metric Strips */}
       <div className="px-3.5 sm:px-5 pb-2.5 pt-1 grid grid-cols-3 gap-1.5 sm:gap-2 shrink-0">
         {chips.slice(0, 3).map((chip) => (
           <div
             key={chip}
-            className={`rounded-xl px-2 py-1 text-[7px] sm:text-[8px] font-semibold truncate text-center ${
+            className={`rounded-lg px-2 py-1 text-[7px] sm:text-[8px] font-semibold truncate text-center ${
               lightScreen
-                ? 'bg-white text-neutral-700 shadow-[0_4px_10px_rgba(0,0,0,0.06),inset_0_-2px_4px_rgba(200,210,190,0.35)]'
-                : 'bg-[#1D211C] text-neutral-200 border border-white/10 shadow-[inset_0_1px_2px_rgba(255,255,255,0.1)]'
+                ? 'bg-white text-neutral-700 border border-neutral-200/80'
+                : 'bg-[#1D201C] text-neutral-200 border border-white/10'
             }`}
           >
             {chip}
@@ -127,59 +122,56 @@ function MiniWebsiteScreen({
 
 export function HighCraftLaptop(props: MockupScreenProps) {
   return (
-    <div className="w-full max-w-full min-w-0 select-none">
-      {/* Sculpted Matte-Clay Laptop Lid */}
+    <ClayTiltSurface intensity={6} className="w-full max-w-full min-w-0 select-none">
+      {/* Matte Clay Laptop Lid */}
       <div
-        className="relative w-[90%] mx-auto rounded-t-[22px] sm:rounded-t-[28px] p-[7px] sm:p-[11px]"
+        className="relative w-[90%] mx-auto rounded-t-[20px] sm:rounded-t-[26px] p-[6px] sm:p-[10px]"
         style={{
-          background: 'linear-gradient(160deg, #323631 0%, #1B1D1A 60%, #121412 100%)',
+          backgroundColor: '#1E211D',
           boxShadow:
-            '0 24px 48px -14px rgba(0,0,0,0.48), inset 0 2px 5px rgba(255,255,255,0.22), inset 0 -4px 10px rgba(0,0,0,0.6)',
+            '0 18px 34px -18px rgba(0,0,0,0.42), inset 0 1.5px 3px rgba(255,255,255,0.14), inset 0 -3px 6px rgba(0,0,0,0.45)',
         }}
       >
-        {/* Puffy Camera Pill */}
-        <div className="absolute top-[7px] sm:top-[11px] left-1/2 -translate-x-1/2 z-20 w-14 sm:w-20 h-3 sm:h-4 bg-[#121412] rounded-b-xl flex items-center justify-center shadow-inner">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-lime/70" />
+        <div className="absolute top-[6px] sm:top-[10px] left-1/2 -translate-x-1/2 z-20 w-14 sm:w-20 h-2.5 sm:h-3.5 bg-[#141613] rounded-b-xl flex items-center justify-center">
+          <span className="h-1 w-1 rounded-full bg-neutral-600" />
         </div>
 
-        {/* Soft Sculpted 16:10 Screen */}
-        <div className="relative aspect-[16/10] w-full rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#121512] ring-2 ring-black/60 shadow-inner">
+        <div className="relative aspect-[16/10] w-full rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#141714] ring-1 ring-black/50">
           <MiniWebsiteScreen {...props} />
         </div>
       </div>
 
-      {/* Sculpted Rounded Clay Deck Base */}
+      {/* Matte Clay Base Deck */}
       <div
-        className="relative w-full h-3.5 sm:h-4.5 rounded-b-[18px] rounded-t-sm flex justify-center"
+        className="relative w-full h-3 sm:h-4 rounded-b-[16px] rounded-t-sm flex justify-center"
         style={{
-          background: 'linear-gradient(180deg, #8F948B 0%, #4E524B 48%, #222421 100%)',
+          backgroundColor: '#5B6058',
           boxShadow:
-            '0 14px 24px -8px rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(0,0,0,0.55)',
+            '0 10px 18px -10px rgba(0,0,0,0.28), inset 0 1.5px 2px rgba(255,255,255,0.32), inset 0 -2px 4px rgba(0,0,0,0.4)',
         }}
       >
-        <div className="w-16 sm:w-24 h-1.5 sm:h-2 rounded-b-xl bg-[#181A17]/90" />
+        <div className="w-16 sm:w-24 h-1 sm:h-1.5 rounded-b-lg bg-[#242723]" />
       </div>
-    </div>
+    </ClayTiltSurface>
   );
 }
 
 export function TabletMockup(props: MockupScreenProps) {
   return (
-    <div className="w-full max-w-[440px] mx-auto min-w-0 select-none">
-      {/* Puffy Warm Ivory/Olive Clay Tablet */}
+    <ClayTiltSurface intensity={7} className="w-full max-w-[440px] mx-auto min-w-0 select-none">
       <div
-        className="relative rounded-[28px] sm:rounded-[34px] p-2.5 sm:p-3.5"
+        className="relative rounded-[26px] sm:rounded-[32px] p-2.5 sm:p-3.5"
         style={{
-          background: 'linear-gradient(160deg, #FFFFFF 0%, #E7ECE0 100%)',
+          backgroundColor: '#E9EDE3',
           boxShadow:
-            '0 22px 42px -14px rgba(17,19,17,0.22), inset 0 3px 6px rgba(255,255,255,1), inset 0 -6px 12px rgba(178,192,166,0.55)',
+            '0 16px 30px -16px rgba(17,19,17,0.2), inset 0 2px 4px rgba(255,255,255,0.9), inset 0 -4px 8px rgba(176,188,166,0.45)',
         }}
       >
-        <div className="relative aspect-[16/11] w-full rounded-[18px] sm:rounded-[22px] overflow-hidden bg-[#F8FAF4] ring-1 ring-black/10 shadow-inner">
+        <div className="relative aspect-[16/11] w-full rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#F8FAF4] ring-1 ring-black/10">
           <MiniWebsiteScreen {...props} lightScreen />
         </div>
       </div>
-    </div>
+    </ClayTiltSurface>
   );
 }
 
@@ -192,28 +184,24 @@ export function PhoneMockup({
   chips = ['Fast 4G', 'Mobile Ready'],
 }: MockupScreenProps) {
   return (
-    <div className="w-[186px] sm:w-[214px] mx-auto min-w-0 select-none">
-      {/* Sculpted Gloss-Matte Clay Phone */}
+    <ClayTiltSurface intensity={8} className="w-[186px] sm:w-[214px] mx-auto min-w-0 select-none">
       <div
-        className="relative rounded-[34px] p-2.5"
+        className="relative rounded-[32px] p-2.5"
         style={{
-          background: 'linear-gradient(160deg, #353934 0%, #191B18 100%)',
+          backgroundColor: '#1E211D',
           boxShadow:
-            '0 24px 44px -14px rgba(0,0,0,0.42), inset 0 3px 6px rgba(255,255,255,0.24), inset 0 -6px 12px rgba(0,0,0,0.65)',
+            '0 18px 34px -16px rgba(0,0,0,0.34), inset 0 2px 4px rgba(255,255,255,0.16), inset 0 -5px 10px rgba(0,0,0,0.5)',
         }}
       >
-        {/* Sculpted Top Pill */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-12 h-2.5 rounded-full bg-black shadow-inner" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-12 h-2.5 rounded-full bg-black" />
 
-        <div className="relative aspect-[9/17] w-full rounded-[24px] overflow-hidden bg-[#F8FAF4] text-[#111311] flex flex-col justify-between p-3 pt-7 shadow-inner">
+        <div className="relative aspect-[9/17] w-full rounded-[23px] overflow-hidden bg-[#F8FAF4] text-[#111311] flex flex-col justify-between p-3 pt-7">
           <div className="flex items-center justify-between text-[9px] font-bold gap-1">
             <span className="truncate">{brandName}</span>
-            <span className="text-[8px] font-mono bg-[#E9F7C2] text-brand-olive px-1.5 py-0.5 rounded-full shrink-0">
-              APP
-            </span>
+            <span className="text-[8px] font-mono text-brand-olive shrink-0">APP</span>
           </div>
 
-          <div className="h-28 sm:h-32 rounded-2xl overflow-hidden border-2 border-white shadow-[0_10px_20px_rgba(0,0,0,0.12)] my-1.5">
+          <div className="h-28 sm:h-32 rounded-2xl overflow-hidden border border-neutral-200 my-1.5">
             <img src={image} alt={brandName} className="w-full h-full object-cover" />
           </div>
 
@@ -228,50 +216,35 @@ export function PhoneMockup({
               <span className="text-[9px] font-mono font-semibold text-neutral-500 truncate">
                 {chips[0] || 'Fast 4G'}
               </span>
-              <span className="rounded-full bg-brand-lime text-brand-void px-3 py-1 text-[9px] font-bold shadow-[0_4px_10px_rgba(163,230,53,0.4)] shrink-0">
+              <span className="rounded-lg bg-brand-lime text-brand-void px-2.5 py-1 text-[9px] font-bold shrink-0">
                 {ctaLabel}
               </span>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </ClayTiltSurface>
   );
 }
 
 export function DesktopDisplayMockup(props: MockupScreenProps) {
   return (
-    <div className="w-full max-w-[460px] mx-auto min-w-0 select-none">
-      {/* Puffy Studio Clay Monitor */}
+    <ClayTiltSurface intensity={6} className="w-full max-w-[460px] mx-auto min-w-0 select-none">
       <div
-        className="rounded-[26px] p-2.5 sm:p-3"
+        className="rounded-[24px] p-2.5 sm:p-3"
         style={{
-          background: 'linear-gradient(160deg, #323631 0%, #161816 100%)',
+          backgroundColor: '#1E211D',
           boxShadow:
-            '0 24px 48px -14px rgba(0,0,0,0.42), inset 0 2px 5px rgba(255,255,255,0.22), inset 0 -6px 12px rgba(0,0,0,0.65)',
+            '0 18px 34px -18px rgba(0,0,0,0.36), inset 0 2px 4px rgba(255,255,255,0.16), inset 0 -5px 10px rgba(0,0,0,0.5)',
         }}
       >
-        <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#121512] ring-2 ring-black/50">
+        <div className="relative aspect-[16/10] w-full rounded-[15px] overflow-hidden bg-[#141714] ring-1 ring-black/50">
           <MiniWebsiteScreen {...props} />
         </div>
       </div>
-      {/* Sculpted Clay Stand */}
-      <div
-        className="w-12 sm:w-14 h-4 sm:h-5 mx-auto"
-        style={{
-          background: 'linear-gradient(180deg, #6E736B 0%, #3E423C 100%)',
-          boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.35)',
-        }}
-      />
-      <div
-        className="w-24 sm:w-28 h-2.5 mx-auto rounded-full"
-        style={{
-          background: 'linear-gradient(180deg, #A3A89F 0%, #5B5F58 100%)',
-          boxShadow:
-            '0 10px 18px -6px rgba(0,0,0,0.35), inset 0 1.5px 3px rgba(255,255,255,0.5)',
-        }}
-      />
-    </div>
+      <div className="w-12 sm:w-14 h-4 sm:h-5 mx-auto bg-[#5B6058]" />
+      <div className="w-24 sm:w-28 h-2 mx-auto rounded-full bg-[#4E524B]" />
+    </ClayTiltSurface>
   );
 }
 

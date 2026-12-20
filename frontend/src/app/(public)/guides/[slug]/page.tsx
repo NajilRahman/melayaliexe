@@ -56,7 +56,8 @@ export default async function GuideDetailPage({
 
         <div className="space-y-4">
           <div className="flex items-center gap-3 text-xs font-mono text-brand-olive font-semibold">
-            <span className="clay-pill rounded-full px-3 py-0.5 font-bold">{post.category}</span>
+            <span className="font-bold uppercase">{post.category}</span>
+            <span>•</span>
             <span className="inline-flex items-center gap-1 text-brand-slate">
               <Clock className="h-3.5 w-3.5" /> {post.readingTimeMinutes} min read
             </span>
@@ -113,7 +114,7 @@ export default async function GuideDetailPage({
           </div>
           <Link
             href="/contact"
-            className="clay-lime clay-press rounded-full px-6 py-3 text-xs font-extrabold text-center shrink-0"
+            className="clay-lime clay-press rounded-2xl px-6 py-3 text-xs font-extrabold text-center shrink-0"
           >
             Start Project →
           </Link>

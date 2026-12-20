@@ -25,12 +25,12 @@ export default async function ServicesOverviewPage() {
 
   return (
     <>
-      <section className="bg-[#121512] text-white py-16 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="clay-pill-dark inline-block rounded-full px-4 py-1 text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
             SERVICES • ENGINEERING &amp; DESIGN CAPABILITIES
           </div>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
             Lean freelance builds across six disciplines.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-2xl leading-relaxed">
@@ -42,10 +42,10 @@ export default async function ServicesOverviewPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-10">
         <div>
-          <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
             CORE SERVICE DISCIPLINES
           </div>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-brand-ink">
+          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-ink">
             Explore each capability
           </h2>
         </div>
@@ -54,13 +54,11 @@ export default async function ServicesOverviewPage() {
           {disciplines.map((s) => (
             <div
               key={s.slug}
-              className="clay-card clay-press rounded-[30px] p-6 flex flex-col justify-between"
+              className="clay-card clay-press rounded-[28px] p-6 flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="clay-tint rounded-full px-3 py-0.5 text-brand-olive font-bold">
-                    {s.tierTag}
-                  </span>
+                  <span className="text-brand-olive font-bold uppercase">{s.tierTag}</span>
                   <span className="text-brand-slate inline-flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" /> {s.deliveryDays}
                   </span>
@@ -93,7 +91,7 @@ export default async function ServicesOverviewPage() {
                 <span className="font-extrabold text-brand-ink">{s.priceLabel}</span>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="clay-pill rounded-full px-3 py-1 inline-flex items-center gap-1 font-bold text-brand-olive"
+                  className="inline-flex items-center gap-1 font-bold text-brand-olive hover:underline"
                 >
                   Scope <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
@@ -107,16 +105,16 @@ export default async function ServicesOverviewPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
                 PACKAGE TIERS (HOSTING SEPARATE)
               </div>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-brand-ink">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-ink">
                 Transparent Starting Rates
               </h2>
             </div>
             <Link
               href="/#estimator"
-              className="clay-pill clay-press rounded-full px-4 py-2 text-xs font-bold text-brand-olive self-start sm:self-auto"
+              className="text-xs font-bold text-brand-olive hover:underline self-start sm:self-auto"
             >
               Interactive Estimator →
             </Link>

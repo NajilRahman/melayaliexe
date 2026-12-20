@@ -20,17 +20,17 @@ export default async function WorkPage() {
 
   return (
     <>
-      <section className="bg-[#121512] text-white py-16 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="clay-pill-dark inline-block rounded-full px-4 py-1 text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
-            SELECTED WORK • CLAY CONCEPTS &amp; BUILDS
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
+            SELECTED WORK • PORTFOLIO &amp; PROTOTYPES
           </div>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
             Crafted across desktop, tablet &amp; mobile.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-2xl leading-relaxed">
-            Transparent Studio Concept Prototypes and internal production systems built for speed
-            and conversion.
+            Studio Concept Prototypes and internal production systems built for speed and
+            conversion.
           </p>
         </div>
       </section>

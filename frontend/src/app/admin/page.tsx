@@ -63,13 +63,13 @@ export default function AdminOverviewPage() {
         <>
           <Link
             href="/admin/integrations/meta"
-            className="clay-pill clay-press rounded-full px-4 py-2 text-xs font-bold text-brand-ink"
+            className="clay-btn-secondary clay-press rounded-2xl px-4 py-2 text-xs font-bold text-brand-ink"
           >
             Meta Webhook Setup
           </Link>
           <Link
             href="/admin/leads"
-            className="clay-lime clay-press rounded-full px-5 py-2 text-xs font-extrabold"
+            className="clay-lime clay-press rounded-2xl px-5 py-2 text-xs font-extrabold"
           >
             Open Lead Inbox →
           </Link>
@@ -163,7 +163,7 @@ export default function AdminOverviewPage() {
               <div className="space-y-2">
                 {data?.breakdowns.bySource.map((s) => (
                   <div key={s._id} className="flex items-center justify-between text-sm">
-                    <span className="clay-pill font-mono text-xs px-2.5 py-0.5 rounded-full">
+                    <span className="font-mono text-xs bg-[#EEF2E8] px-2.5 py-0.5 rounded-lg text-brand-ink font-semibold">
                       {s._id}
                     </span>
                     <span className="font-bold">{s.count}</span>

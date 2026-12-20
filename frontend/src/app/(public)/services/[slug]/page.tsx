@@ -53,22 +53,22 @@ export default async function ServiceDetailPage({
   return (
     <>
       <JsonLd data={schema} />
-      <section className="bg-[#121512] text-white py-14 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
-            className="clay-pill-dark clay-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-mono text-neutral-300 hover:text-brand-lime"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-brand-lime"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> All Services
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-mono">
-            <span className="clay-lime rounded-full px-3.5 py-1 font-extrabold">
-              {service.tierTag}
-            </span>
-            <span className="clay-pill-dark rounded-full px-3 py-1 inline-flex items-center gap-1.5 text-neutral-200">
+            <span className="font-bold text-brand-lime uppercase">{service.tierTag}</span>
+            <span className="text-neutral-500">•</span>
+            <span className="inline-flex items-center gap-1.5 text-neutral-300">
               <Clock className="h-3.5 w-3.5 text-brand-lime" /> {service.deliveryDays}
             </span>
-            <span className="text-brand-lime font-bold">{service.priceLabel}</span>
+            <span className="text-neutral-500">•</span>
+            <span className="text-white font-bold">{service.priceLabel}</span>
             <span className="text-neutral-400">Hosting &amp; domain separate</span>
           </div>
           <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-4xl">
@@ -153,7 +153,7 @@ export default async function ServiceDetailPage({
                     {service.technologies.map((t) => (
                       <span
                         key={t}
-                        className="clay-pill rounded-full px-3 py-0.5 text-[11px] font-mono text-brand-ink font-semibold"
+                        className="clay-card-sm rounded-xl px-2.5 py-1 text-[11px] font-mono text-brand-ink font-semibold"
                       >
                         {t}
                       </span>

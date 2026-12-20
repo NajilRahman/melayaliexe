@@ -20,12 +20,12 @@ export default async function GuidesPage() {
 
   return (
     <>
-      <section className="bg-[#121512] text-white py-16 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="clay-pill-dark inline-block rounded-full px-4 py-1 text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
             KNOWLEDGE HUB • SEO • AEO • GEO
           </div>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
             Clear guides for Kerala business founders.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-2xl leading-relaxed">

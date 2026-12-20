@@ -61,24 +61,24 @@ export default async function ProjectDetailPage({
     <>
       <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumb }} />
 
-      <section className="bg-[#121512] text-white border-b border-white/10 py-14 sm:py-16">
+      <section className="bg-[#141714] text-white border-b border-white/10 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-6 space-y-5 min-w-0">
             <Link
               href="/work"
-              className="clay-pill-dark clay-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-mono text-neutral-300 hover:text-brand-lime"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-brand-lime"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Work
             </Link>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-              <span className="clay-lime rounded-full px-3.5 py-1 font-extrabold">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-neutral-300">
+              <span className="text-brand-lime font-bold uppercase">
                 {isConcept ? 'Concept Showcase' : 'Client Project'}
               </span>
-              <span className="clay-pill-dark rounded-full px-3 py-1 text-neutral-200">
-                {p.category}
-              </span>
-              <span className="text-neutral-400">{p.district}</span>
+              <span>•</span>
+              <span>{p.category}</span>
+              <span>•</span>
+              <span>{p.district}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
@@ -129,8 +129,8 @@ export default async function ProjectDetailPage({
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="clay-card rounded-[30px] p-6 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              01 // Project Objectives
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              01 — Project Objectives
             </div>
             <ul className="space-y-2.5 text-sm text-brand-slate">
               {(p.objectives && p.objectives.length > 0 ? p.objectives : [p.solution]).map(
@@ -145,8 +145,8 @@ export default async function ProjectDetailPage({
           </div>
 
           <div className="clay-card rounded-[30px] p-6 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              02 // Problem &amp; Challenge
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              02 — Problem &amp; Challenge
             </div>
             <p className="text-sm text-brand-slate leading-relaxed">{p.challenge}</p>
           </div>
@@ -154,15 +154,15 @@ export default async function ProjectDetailPage({
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="clay-card-sm rounded-[30px] p-6 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              03 // Design Approach
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              03 — Design Approach
             </div>
             <p className="text-sm text-brand-ink leading-relaxed">{p.designApproach || p.summary}</p>
           </div>
 
           <div className="clay-card-sm rounded-[30px] p-6 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              04 // Development Approach
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              04 — Development Approach
             </div>
             <p className="text-sm text-brand-ink leading-relaxed">
               {p.developmentApproach || p.solution}
@@ -171,13 +171,13 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="space-y-5">
-          <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-            05 // Responsive System Previews (Desktop &amp; Mobile)
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+            05 — Responsive System Previews (Desktop &amp; Mobile)
           </div>
           <div className="grid gap-6 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-8 clay-stage rounded-[32px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-8 clay-stage rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="flex items-center justify-between text-xs font-mono text-brand-slate">
-                <span className="clay-pill rounded-full px-3 py-1 inline-flex items-center gap-1.5 font-semibold text-brand-ink">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-brand-ink">
                   <Monitor className="h-3.5 w-3.5 text-brand-olive" /> Desktop (1440px)
                 </span>
                 <span className="font-bold text-brand-olive">{p.tierTag}</span>
@@ -192,9 +192,9 @@ export default async function ProjectDetailPage({
               />
             </div>
 
-            <div className="lg:col-span-4 clay-stage rounded-[32px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-4 clay-stage rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="flex items-center justify-between text-xs font-mono text-brand-slate">
-                <span className="clay-pill rounded-full px-3 py-1 inline-flex items-center gap-1.5 font-semibold text-brand-ink">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-brand-ink">
                   <Smartphone className="h-3.5 w-3.5 text-brand-olive" /> Mobile (390px)
                 </span>
               </div>
@@ -213,15 +213,15 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="clay-card rounded-[30px] p-6 space-y-4">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              06 // Technology Stack
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              06 — Technology Stack
             </h2>
             <div className="flex flex-wrap gap-2">
               {p.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="clay-pill rounded-full px-3.5 py-1 text-xs font-mono font-bold text-brand-ink"
+                  className="clay-card-sm rounded-xl px-3 py-1 text-xs font-mono font-semibold text-brand-ink"
                 >
                   {tech}
                 </span>
@@ -229,11 +229,11 @@ export default async function ProjectDetailPage({
             </div>
           </div>
 
-          <div className="clay-card rounded-[30px] p-6 space-y-4">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
               {p.actualOutcomes && p.actualOutcomes.length > 0
-                ? '07 // Verified Capabilities & Outcomes'
-                : '07 // Prototype Benchmark Note'}
+                ? '07 — Verified Capabilities & Outcomes'
+                : '07 — Prototype Benchmark Note'}
             </h2>
             {p.actualOutcomes && p.actualOutcomes.length > 0 ? (
               <ul className="space-y-2 text-sm text-brand-ink">
@@ -268,7 +268,7 @@ export default async function ProjectDetailPage({
           </div>
           <Link
             href="/contact"
-            className="clay-lime clay-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-extrabold shrink-0"
+            className="clay-lime clay-press inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-xs font-extrabold shrink-0"
           >
             Start a Similar Project <ArrowRight className="h-4 w-4" />
           </Link>

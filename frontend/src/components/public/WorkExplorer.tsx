@@ -28,7 +28,7 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border/60 pb-5">
         <div
-          className="flex flex-wrap gap-2.5"
+          className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-[#E9EDE3] p-1 border border-brand-border/70"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -41,8 +41,10 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
-                className={`clay-press rounded-full px-5 py-2 text-xs font-bold ${
-                  active ? 'clay-obsidian text-brand-lime' : 'clay-pill text-brand-ink'
+                className={`rounded-xl px-4 py-1.5 text-xs font-bold transition-colors ${
+                  active
+                    ? 'bg-[#171A16] text-brand-lime'
+                    : 'text-brand-slate hover:text-brand-ink'
                 }`}
               >
                 {cat}
@@ -50,13 +52,13 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
             );
           })}
         </div>
-        <div className="clay-pill rounded-full px-3.5 py-1.5 text-xs font-mono text-brand-slate font-semibold">
+        <div className="text-xs font-mono text-brand-slate font-semibold">
           {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
         </div>
       </div>
 
       <AnimatePresence mode="popLayout">
-        <div className="grid gap-7 lg:gap-8 md:grid-cols-12">
+        <div className="grid gap-7 lg:gap-8 md:grid-cols-12 perspective-stage">
           {filtered.map((project, index) => {
             const isWide = index % 3 === 0;
             const shortTitle = project.title.split('—')[0]?.trim() || project.title;
@@ -64,29 +66,32 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
               <motion.article
                 key={project.slug}
                 layout={!reduced}
-                initial={reduced ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={
+                  reduced
+                    ? false
+                    : { opacity: 0, y: 28, x: isWide ? -20 : 20, rotateX: 8, scale: 0.96 }
+                }
+                whileInView={{ opacity: 1, y: 0, x: 0, rotateX: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-40px' }}
                 exit={reduced ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className={`${
                   isWide ? 'md:col-span-7' : 'md:col-span-5'
-                } min-w-0 group clay-card clay-press rounded-[32px] overflow-hidden flex flex-col justify-between p-3`}
+                } min-w-0 group clay-card clay-press rounded-[28px] overflow-hidden flex flex-col justify-between p-3`}
               >
                 {/* Open Clay Gallery Stage */}
                 <Link
                   href={`/work/${project.slug}`}
-                  className="block clay-stage rounded-[24px] p-5 sm:p-7"
+                  className="block clay-stage rounded-[20px] p-5 sm:p-7"
                 >
                   <div className="flex items-center justify-between gap-2 mb-5 text-[11px] font-mono">
-                    <span className="clay-obsidian rounded-full px-3.5 py-1 font-bold text-brand-lime">
+                    <span className="font-bold text-brand-olive uppercase">
                       {project.projectKind === 'concept' ? 'Concept' : 'Client Build'}
                     </span>
-                    <span className="clay-pill rounded-full px-3 py-1 text-brand-ink font-semibold">
-                      {project.category}
-                    </span>
+                    <span className="text-brand-slate font-semibold">{project.category}</span>
                   </div>
 
-                  <div className="flex items-center justify-center min-h-[220px] sm:min-h-[260px] group-hover:-translate-y-1 transition-transform duration-300">
+                  <div className="flex items-center justify-center min-h-[220px] sm:min-h-[260px]">
                     <ProjectHardwareStage
                       category={project.category}
                       props={{
@@ -118,15 +123,8 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="clay-pill rounded-full px-3 py-0.5 text-[11px] font-mono text-brand-slate font-semibold"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                    <div className="text-[11px] font-mono text-brand-slate">
+                      {project.techStack.slice(0, 3).join(' • ')}
                     </div>
 
                     <div className="pt-3 border-t border-brand-border/50 flex items-center justify-between gap-2 text-xs font-mono">
@@ -148,9 +146,9 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
         </div>
       </AnimatePresence>
 
-      <div className="clay-obsidian rounded-[32px] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="clay-obsidian rounded-[30px] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-wider text-brand-lime font-semibold">
+          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-lime font-semibold">
             Start Your Build
           </div>
           <h3 className="mt-1 text-xl sm:text-2xl font-extrabold">
@@ -159,7 +157,7 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
         </div>
         <Link
           href="/contact"
-          className="clay-lime clay-press inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold shrink-0"
+          className="clay-lime clay-press inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold shrink-0"
         >
           Start a Project <ArrowRight className="h-4 w-4" />
         </Link>

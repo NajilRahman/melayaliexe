@@ -16,7 +16,7 @@ import { HeroVibeSection } from '@/components/public/HeroVibeSection';
 import { ProjectHardwareStage } from '@/components/public/DeviceMockups';
 import { ChayaEstimator } from '@/components/public/ChayaEstimator';
 import { LeadCaptureForm } from '@/components/public/LeadCaptureForm';
-import { ClayStoryScroller } from '@/components/public/ClayStoryScroller';
+import { SpatialClayAssembly } from '@/components/public/SpatialClayAssembly';
 import { GsapStaggerGroup, RevealBlock } from '@/components/motion/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
@@ -105,21 +105,21 @@ export default async function HomePage() {
             return (
               <div
                 key={service._id || service.slug}
-                className={`clay-press flex flex-col justify-between rounded-[30px] p-6 ${
+                className={`clay-press flex flex-col justify-between rounded-[28px] p-6 ${
                   isHeroTier ? 'clay-obsidian text-white' : 'clay-card text-brand-ink'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
                     <span
-                      className={`rounded-full px-3.5 py-1 text-[11px] font-mono font-bold ${
-                        isHeroTier ? 'clay-lime' : 'clay-tint text-brand-olive'
+                      className={`font-bold ${
+                        isHeroTier ? 'text-brand-lime' : 'text-brand-olive'
                       }`}
                     >
                       {service.tierTag}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 text-xs font-mono ${
+                      className={`inline-flex items-center gap-1 ${
                         isHeroTier ? 'text-neutral-300' : 'text-brand-slate'
                       }`}
                     >
@@ -152,8 +152,8 @@ export default async function HomePage() {
 
                 <Link
                   href={`/services/${service.slug}`}
-                  className={`clay-press mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold ${
-                    isHeroTier ? 'clay-lime' : 'clay-pill text-brand-ink'
+                  className={`clay-press mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-extrabold ${
+                    isHeroTier ? 'clay-lime' : 'clay-btn-secondary'
                   }`}
                 >
                   Details <ArrowRight className="h-3.5 w-3.5" />
@@ -164,47 +164,49 @@ export default async function HomePage() {
         </GsapStaggerGroup>
       </section>
 
-      {/* 03 — Pinned GSAP ScrollTrigger Clay Storytelling Film */}
-      <ClayStoryScroller />
+      {/* 03 — Open 3D Spatial Flying Build Assembly */}
+      <SpatialClayAssembly />
 
       {/* 04 — Selected Work (Clay Stage Multi-Device Showcase) */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-brand-olive font-bold">
-                SELECTED CONCEPTS &amp; BUILDS
+          <RevealBlock>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+                  SELECTED CONCEPTS &amp; BUILDS
+                </div>
+                <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink">
+                  Crafted in clay. Built for speed.
+                </h2>
               </div>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink">
-                Crafted in clay. Built for speed.
-              </h2>
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-olive hover:underline self-start md:self-auto"
+              >
+                All Projects <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/work"
-              className="clay-pill clay-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-brand-olive self-start md:self-auto"
-            >
-              All Projects <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </RevealBlock>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <GsapStaggerGroup className="grid gap-6 md:grid-cols-2">
             {projects.slice(0, 4).map((project) => {
               const shortTitle = project.title.split('—')[0]?.trim() || project.title;
               return (
                 <Link
                   key={project.slug}
                   href={`/work/${project.slug}`}
-                  className="group clay-card clay-press rounded-[32px] overflow-hidden flex flex-col justify-between p-4 sm:p-5"
+                  className="group clay-card clay-press rounded-[28px] overflow-hidden flex flex-col justify-between p-4 sm:p-5"
                 >
-                  <div className="clay-stage rounded-[24px] p-5 sm:p-7">
+                  <div className="clay-stage rounded-[20px] p-5 sm:p-7">
                     <div className="flex items-center justify-between text-xs font-mono mb-5">
-                      <span className="clay-pill rounded-full px-3 py-1 font-bold text-brand-olive">
+                      <span className="font-bold text-brand-olive uppercase">
                         {project.projectKind === 'concept' ? 'Concept' : 'Client'} • {project.category}
                       </span>
                       <span className="text-brand-slate font-semibold">{project.district}</span>
                     </div>
 
-                    <div className="py-2 group-hover:-translate-y-1 transition-transform duration-300">
+                    <div className="py-2">
                       <ProjectHardwareStage
                         category={project.category}
                         props={{
@@ -229,35 +231,37 @@ export default async function HomePage() {
                         {project.techStack.slice(0, 3).join(' • ')}
                       </p>
                     </div>
-                    <span className="clay-pill rounded-full px-3 py-1.5 inline-flex items-center gap-1 text-xs font-bold text-brand-olive shrink-0">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-olive shrink-0">
                       View <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </Link>
               );
             })}
-          </div>
+          </GsapStaggerGroup>
         </div>
       </section>
 
-      {/* 04 — 6 Core Capabilities */}
+      {/* 05 — 6 Core Capabilities */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-brand-olive font-bold">
-              CAPABILITIES
+        <RevealBlock>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+                CAPABILITIES
+              </div>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
+                Six core services. Zero bloat.
+              </h2>
             </div>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
-              Six core services. Zero bloat.
-            </h2>
+            <Link
+              href="/services"
+              className="text-sm font-bold text-brand-olive hover:underline inline-flex items-center gap-1 self-start md:self-auto"
+            >
+              All Services <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            href="/services"
-            className="clay-pill clay-press rounded-full px-4 py-2 text-xs font-bold text-brand-olive inline-flex items-center gap-1 self-start md:self-auto"
-          >
-            All Services <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        </RevealBlock>
 
         <GsapStaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {disciplines.map((d) => (
@@ -274,101 +278,105 @@ export default async function HomePage() {
                   {d.title}
                 </h3>
               </div>
-              <span className="clay-pill h-9 w-9 rounded-full flex items-center justify-center shrink-0">
-                <ArrowUpRight className="h-4 w-4 text-brand-olive" />
-              </span>
+              <ArrowUpRight className="h-4 w-4 text-brand-slate group-hover:text-brand-olive shrink-0" />
             </Link>
           ))}
         </GsapStaggerGroup>
       </section>
 
-      {/* 05 — Interactive Project Estimator */}
-      <ChayaEstimator
-        whatsappNumber={settings?.whatsappNumber}
-        config={data?.estimatorConfig}
-      />
+      {/* 06 — Interactive Project Estimator */}
+      <RevealBlock>
+        <ChayaEstimator
+          whatsappNumber={settings?.whatsappNumber}
+          config={data?.estimatorConfig}
+        />
+      </RevealBlock>
 
-      {/* 06 — Kerala 14-District Clay Coverage */}
+      {/* 07 — Kerala 14-District Clay Coverage */}
       <section id="kerala-coverage" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="clay-card rounded-[34px] p-6 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="clay-tint inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-              <MapPin className="h-3.5 w-3.5" />
-              ALL 14 KERALA DISTRICTS
+        <RevealBlock>
+          <div className="clay-card rounded-[30px] p-6 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+                <MapPin className="h-3.5 w-3.5" />
+                ALL 14 KERALA DISTRICTS
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
+                Local SEO engineered across Kerala.
+              </h2>
+              <div className="clay-stage rounded-[24px] overflow-hidden p-2">
+                <img
+                  src="/images/clay-kerala-map.jpg"
+                  alt="Sculpted 3D clay diorama of Kerala districts"
+                  className="w-full h-48 sm:h-56 object-cover rounded-[18px]"
+                />
+              </div>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
-              Local SEO engineered across Kerala.
-            </h2>
-            <div className="clay-stage rounded-[24px] overflow-hidden p-2">
-              <img
-                src="/images/clay-kerala-map.jpg"
-                alt="Sculpted 3D clay diorama of Kerala districts"
-                className="w-full h-48 sm:h-56 object-cover rounded-[18px]"
-              />
-            </div>
-          </div>
 
-          <div className="lg:col-span-7 grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
-            {locations.map((loc) => (
-              <Link
-                key={loc.slug}
-                href={`/kerala/${loc.slug}`}
-                className="group clay-card-sm clay-press rounded-[20px] p-3.5"
-              >
-                <div className="text-sm font-bold text-brand-ink group-hover:text-brand-olive truncate">
-                  {loc.city}
-                </div>
-                <div className="text-[11px] font-malayalam text-brand-slate truncate">
-                  {loc.malayalamName}
-                </div>
-              </Link>
-            ))}
+            <GsapStaggerGroup className="lg:col-span-7 grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+              {locations.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/kerala/${loc.slug}`}
+                  className="group clay-card-sm clay-press rounded-[20px] p-3.5"
+                >
+                  <div className="text-sm font-bold text-brand-ink group-hover:text-brand-olive truncate">
+                    {loc.city}
+                  </div>
+                  <div className="text-[11px] font-malayalam text-brand-slate truncate">
+                    {loc.malayalamName}
+                  </div>
+                </Link>
+              ))}
+            </GsapStaggerGroup>
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
-      {/* 07 — Studio & Guides Preview */}
+      {/* 08 — Studio & Guides Preview */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-5 clay-obsidian rounded-[32px] text-white p-7 space-y-5">
-          <div className="rounded-[24px] overflow-hidden border-2 border-white/15 shadow-lg">
-            <img
-              src="/images/studio-desk.jpg"
-              alt="Malayali.exe 3D Clay Studio Desk"
-              className="w-full h-48 object-cover"
-            />
-          </div>
-          <div className="space-y-2">
-            <div className="text-xs font-mono uppercase text-brand-lime font-bold">
-              INDEPENDENT STUDIO
+        <RevealBlock direction="left" className="lg:col-span-5">
+          <div className="clay-obsidian rounded-[30px] text-white p-7 space-y-5">
+            <div className="rounded-[22px] overflow-hidden border border-white/10">
+              <img
+                src="/images/studio-desk.jpg"
+                alt="Malayali.exe 3D Clay Studio Desk"
+                className="w-full h-48 object-cover"
+              />
             </div>
-            <h2 className="text-2xl font-extrabold">
-              Direct engineering. Zero agency overhead.
-            </h2>
-            <p className="text-xs text-neutral-300 leading-relaxed">
-              Speak directly with the builder from brief to launch across Next.js, MERN, and Kerala
-              SEO.
-            </p>
+            <div className="space-y-2">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-lime font-bold">
+                INDEPENDENT STUDIO
+              </div>
+              <h2 className="text-2xl font-extrabold">
+                Direct engineering. Zero agency overhead.
+              </h2>
+              <p className="text-xs text-neutral-300 leading-relaxed">
+                Speak directly with the builder from brief to launch across Next.js, MERN, and Kerala
+                SEO.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/studio"
+                className="clay-lime clay-press rounded-2xl px-5 py-2.5 text-xs font-extrabold"
+              >
+                About Studio
+              </Link>
+              <Link
+                href="/process"
+                className="clay-btn-secondary-dark clay-press rounded-2xl px-5 py-2.5 text-xs font-semibold hover:text-brand-lime"
+              >
+                6-Step Process
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/studio"
-              className="clay-lime clay-press rounded-full px-5 py-2.5 text-xs font-extrabold"
-            >
-              About Studio
-            </Link>
-            <Link
-              href="/process"
-              className="clay-pill-dark clay-press rounded-full px-5 py-2.5 text-xs font-semibold text-white hover:text-brand-lime"
-            >
-              6-Step Process
-            </Link>
-          </div>
-        </div>
+        </RevealBlock>
 
-        <div className="lg:col-span-7 space-y-4">
+        <RevealBlock direction="right" className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-extrabold text-brand-ink">Kerala Business Guides</h2>
-            <Link href="/guides" className="clay-pill clay-press rounded-full px-3.5 py-1.5 text-xs font-bold text-brand-olive">
+            <Link href="/guides" className="text-xs font-bold text-brand-olive hover:underline">
               All Guides →
             </Link>
           </div>
@@ -377,7 +385,7 @@ export default async function HomePage() {
               <Link
                 key={post.slug}
                 href={`/guides/${post.slug}`}
-                className="group clay-card-sm clay-press rounded-[24px] p-4 space-y-2"
+                className="group clay-card-sm clay-press rounded-[22px] p-4 space-y-2"
               >
                 <div className="text-[11px] font-mono text-brand-olive font-bold">
                   {post.category} • {post.readingTimeMinutes} min
@@ -393,11 +401,11 @@ export default async function HomePage() {
             {HOME_FAQS.slice(0, 3).map((faq) => (
               <details
                 key={faq.question}
-                className="group clay-card-sm rounded-[22px] px-5 py-4"
+                className="group clay-card-sm rounded-[20px] px-5 py-4"
               >
                 <summary className="cursor-pointer list-none font-bold text-xs sm:text-sm text-brand-ink flex items-center justify-between gap-2">
                   {faq.question}
-                  <span className="clay-pill h-6 w-6 rounded-full inline-flex items-center justify-center text-brand-olive font-mono text-sm group-open:rotate-45 transition-transform shrink-0">
+                  <span className="text-brand-olive font-mono text-base group-open:rotate-45 transition-transform shrink-0">
                     +
                   </span>
                 </summary>
@@ -407,22 +415,24 @@ export default async function HomePage() {
               </details>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
-      {/* 08 — Final Project Brief */}
+      {/* 09 — Final Project Brief */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="clay-card rounded-[34px] p-6 sm:p-10">
-          <div className="text-center mb-8">
-            <div className="clay-pill inline-block rounded-full px-3.5 py-1 text-xs font-mono uppercase tracking-wider font-bold text-brand-olive">
-              START YOUR PROJECT
+        <RevealBlock>
+          <div className="clay-card rounded-[30px] p-6 sm:p-10">
+            <div className="text-center mb-8">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] font-bold text-brand-olive">
+                START YOUR PROJECT
+              </div>
+              <h2 className="mt-2 text-3xl font-extrabold text-brand-ink">
+                Ready to build? Send a quick brief.
+              </h2>
             </div>
-            <h2 className="mt-3 text-3xl font-extrabold text-brand-ink">
-              Ready to build? Send a quick brief.
-            </h2>
+            <LeadCaptureForm whatsappNumber={settings?.whatsappNumber} compact />
           </div>
-          <LeadCaptureForm whatsappNumber={settings?.whatsappNumber} compact />
-        </div>
+        </RevealBlock>
       </section>
     </>
   );

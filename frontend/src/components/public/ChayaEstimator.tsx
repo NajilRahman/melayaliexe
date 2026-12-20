@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Loader2,
   CheckCircle2,
-  SlidersHorizontal,
   Zap,
   ReceiptText,
 } from 'lucide-react';
@@ -253,11 +252,10 @@ export function ChayaEstimator({
       <div className="clay-card rounded-[34px] p-5 sm:p-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border/60 pb-6">
           <div>
-            <div className="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-brand-olive font-bold">
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              Interactive Cost Estimator
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
+              PROJECT COST ESTIMATOR
             </div>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
               {cfg.headline}
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-brand-slate max-w-xl">
@@ -300,7 +298,7 @@ export function ChayaEstimator({
                         <span className="font-mono text-xs font-bold text-brand-ink">
                           {tier.label}
                         </span>
-                        <span className="clay-pill rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-brand-olive">
+                        <span className="text-[11px] font-mono font-semibold text-brand-olive shrink-0">
                           {tier.timelineLabel}
                         </span>
                       </div>
@@ -488,7 +486,7 @@ export function ChayaEstimator({
                     href={waEstimateLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="clay-lime clay-press inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold"
+                    className="clay-lime clay-press inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold"
                   >
                     Open Quote in WhatsApp <ArrowRight className="h-4 w-4" />
                   </a>
@@ -553,7 +551,7 @@ export function ChayaEstimator({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold"
+                    className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-extrabold"
                   >
                     {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                     {submitting ? 'Saving Estimate...' : 'Request Project Roadmap'}

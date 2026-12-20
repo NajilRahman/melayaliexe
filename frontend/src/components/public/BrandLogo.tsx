@@ -10,10 +10,10 @@ export function BrandLogo({
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
       <div
-        className={`h-10 w-10 rounded-full flex items-center justify-center transition-transform hover:scale-105 ${
+        className={`h-9 w-9 rounded-2xl flex items-center justify-center transition-transform hover:scale-105 ${
           theme === 'dark'
-            ? 'bg-gradient-to-br from-[#282C26] to-[#111311] border border-brand-lime/60 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.45),inset_0_2px_4px_rgba(255,255,255,0.28),inset_0_-3px_6px_rgba(0,0,0,0.65)]'
-            : 'bg-gradient-to-br from-[#282C26] to-[#111311] border border-brand-olive/40 shadow-[0_8px_16px_-4px_rgba(17,19,17,0.22),inset_0_2px_4px_rgba(255,255,255,0.25)]'
+            ? 'bg-[#20241F] border border-white/10 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.45)]'
+            : 'bg-[#171A16] border border-black/10'
         }`}
       >
         <span className="font-mono text-[11px] font-bold tracking-tight text-white">
@@ -25,7 +25,7 @@ export function BrandLogo({
           <span className={theme === 'dark' ? 'text-white' : 'text-brand-ink'}>
             Malayali
           </span>
-          <span className={theme === 'dark' ? 'brand-gradient-text' : 'text-brand-olive'}>
+          <span className={theme === 'dark' ? 'text-brand-lime' : 'text-brand-olive'}>
             .exe
           </span>
         </div>

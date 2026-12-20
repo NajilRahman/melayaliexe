@@ -50,22 +50,23 @@ export default async function KeralaCityPage({
     <>
       <JsonLd data={schema} />
 
-      <section className="bg-[#121512] text-white py-14 border-b border-white/10">
+      <section className="bg-[#141714] text-white py-14 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7">
             <Link
               href="/#kerala-coverage"
-              className="clay-pill-dark clay-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-mono text-neutral-300 hover:text-brand-lime"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-brand-lime"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> All 14 Kerala Districts
             </Link>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="clay-lime inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-mono font-extrabold">
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-mono">
+              <span className="inline-flex items-center gap-1.5 text-brand-lime font-bold">
                 <MapPin className="h-3.5 w-3.5" />
                 {location.city}, {location.district}
               </span>
-              <span className="font-malayalam text-sm text-brand-lime">
+              <span className="text-neutral-500">•</span>
+              <span className="font-malayalam text-sm text-neutral-200">
                 {location.malayalamName}
               </span>
             </div>
@@ -110,7 +111,7 @@ export default async function KeralaCityPage({
               {location.topIndustries.map((ind) => (
                 <span
                   key={ind}
-                  className="clay-pill rounded-full px-3.5 py-1 text-xs font-semibold text-brand-ink"
+                  className="clay-card-sm rounded-xl px-3 py-1 text-xs font-semibold text-brand-ink"
                 >
                   {ind}
                 </span>

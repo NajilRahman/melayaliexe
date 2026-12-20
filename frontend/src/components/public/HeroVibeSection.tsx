@@ -10,7 +10,7 @@ import { HighCraftLaptop } from './DeviceMockups';
 const SHOWCASE_TABS = [
   {
     id: 'cafe',
-    tabLabel: 'Cafe • Kochi',
+    tabLabel: 'Cafe',
     brandName: 'Kochi Bean Co.',
     domain: 'kochibeanco.in',
     navItems: ['Menu', 'Roasts', 'Visit'],
@@ -25,7 +25,7 @@ const SHOWCASE_TABS = [
   },
   {
     id: 'clinic',
-    tabLabel: 'Clinic • Thrissur',
+    tabLabel: 'Clinic',
     brandName: 'Arogyam Dental',
     domain: 'arogyamdental.in',
     navItems: ['Care', 'Doctors', 'Book'],
@@ -40,7 +40,7 @@ const SHOWCASE_TABS = [
   },
   {
     id: 'resort',
-    tabLabel: 'Resort • Alappuzha',
+    tabLabel: 'Resort',
     brandName: 'Backwater Breeze',
     domain: 'backwaterbreeze.in',
     navItems: ['Suites', 'Boats', 'Book'],
@@ -68,10 +68,10 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
 
   const fallbackCopy = {
     en: {
-      eyebrow: 'KERALA DIGITAL STUDIO • HOSTING & DOMAIN SEPARATE',
+      eyebrow: 'KERALA WEB & SOFTWARE STUDIO',
       headline: 'Websites & Software built for Kerala.',
       subheadline:
-        'Static from ₹999 • Business ₹2,999 • E-Commerce ₹4,999 • Custom CRM ₹9,999.',
+        'Static from ₹999 • Business ₹2,999 • Store ₹4,999 • Software ₹9,999. Hosting separate.',
       ctaPrimary: 'Start a Project',
     },
     manglish: {
@@ -82,7 +82,7 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
       ctaPrimary: 'Start Cheyyam',
     },
     ml: {
-      eyebrow: 'കേരളത്തിലെ ബിസിനസ്സുകൾക്കായി • ₹999 മുതൽ',
+      eyebrow: 'കേരളത്തിലെ ബിസിനസ്സുകൾക്കായി',
       headline: 'നിങ്ങളുടെ ബിസിനസ്സിന് സ്മാർട്ട് ഡിജിറ്റൽ മുഖം.',
       subheadline:
         '₹999 മുതൽ സ്റ്റാറ്റിക് • ₹2,999 ബിസിനസ് • ₹4,999 ഇ-കൊമേഴ്‌സ് • ₹9,999 സോഫ്റ്റ്‌വെയർ.',
@@ -98,17 +98,16 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
   const activeCta = settings?.heroCopy?.[vibe]?.ctaPrimary || fallbackCopy[vibe].ctaPrimary;
 
   return (
-    <section className="relative overflow-hidden bg-[#121512] text-white border-b border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-        {/* Top Row: Clay Pill Eyebrow + Tactile Language Switcher */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-          <div className="clay-pill-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-brand-lime font-semibold self-start">
-            <span className="h-2 w-2 rounded-full bg-brand-lime shadow-[0_0_8px_#C3F836]" />
+    <section className="relative overflow-hidden bg-[#141714] text-white border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-18 lg:px-8">
+        {/* Clean Minimal Eyebrow Text (No pill bubble, no pulsing dot) + Compact Segmented Language Control */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
+          <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
             {fallbackCopy[vibe].eyebrow}
-          </div>
+          </p>
 
           <div
-            className="inline-flex items-center rounded-full bg-[#1C201B] border border-white/10 p-1.5 text-xs self-start sm:self-auto shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)]"
+            className="inline-flex items-center rounded-xl bg-white/[0.06] border border-white/10 p-1 text-xs"
             role="group"
             aria-label="Language switcher"
           >
@@ -117,9 +116,9 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
                 key={mode}
                 type="button"
                 onClick={() => setVibe(mode)}
-                className={`rounded-full px-3.5 py-1 font-semibold transition-all ${
+                className={`rounded-lg px-3 py-1 font-semibold transition-colors ${
                   vibe === mode
-                    ? 'clay-lime text-brand-void font-bold'
+                    ? 'bg-brand-lime text-brand-void font-bold'
                     : 'text-neutral-300 hover:text-white'
                 }`}
               >
@@ -129,15 +128,16 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
           </div>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-12 items-center">
-          {/* Left Concise Copy */}
+        <div className="grid gap-10 lg:grid-cols-12 items-center">
+          {/* Left Copy Flying Smoothly Into Position */}
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-6 min-w-0"
+            initial={reduced ? false : { opacity: 0, x: -24, rotateY: 6 }}
+            animate={{ opacity: 1, x: 0, rotateY: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 1000 }}
+            className="lg:col-span-5 space-y-5 min-w-0"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
+            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
               {activeHeadline}
             </h1>
 
@@ -145,29 +145,40 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
               {activeSub}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/contact"
-                className="clay-lime clay-press inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold"
+                className="clay-lime clay-press inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold"
               >
                 {activeCta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#estimator"
-                className="clay-pill-dark clay-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white hover:text-brand-lime"
+                className="clay-btn-secondary-dark clay-press inline-flex items-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold hover:text-brand-lime"
               >
                 Estimate Build
               </a>
             </div>
           </motion.div>
 
-          {/* Right Floating Clay-Framed Laptop Showcase */}
-          <div className="lg:col-span-7 space-y-5 min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Kerala concept previews">
+          {/* Right Open-Stage Laptop Hardware + Compact Segmented Tab Track */}
+          <motion.div
+            initial={reduced ? false : { opacity: 0, x: 28, y: 14, rotateX: 8 }}
+            animate={{ opacity: 1, x: 0, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 1100 }}
+            className="lg:col-span-7 space-y-4 min-w-0"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                className="inline-flex items-center rounded-xl bg-white/[0.06] border border-white/10 p-1"
+                role="tablist"
+                aria-label="Kerala concept previews"
+              >
                 {showcases.map((tab, idx) => {
                   const active = idx === activeTab;
+                  const shortLabel = tab.tabLabel.split('•')[0]?.trim() || tab.tabLabel;
                   return (
                     <button
                       key={tab.id}
@@ -175,17 +186,18 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveTab(idx)}
-                      className={`clay-press rounded-full px-4 py-1.5 text-xs font-bold ${
+                      className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         active
-                          ? 'clay-lime text-brand-void'
-                          : 'clay-pill-dark text-neutral-300 hover:text-white'
+                          ? 'bg-brand-lime text-brand-void font-bold'
+                          : 'text-neutral-300 hover:text-white'
                       }`}
                     >
-                      {tab.tabLabel}
+                      {shortLabel}
                     </button>
                   );
                 })}
               </div>
+
               <Link
                 href={`/work/${currentDemo.slug}`}
                 className="text-xs font-mono text-brand-lime hover:underline inline-flex items-center gap-1"
@@ -197,10 +209,10 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentDemo.id}
-                initial={reduced ? false : { opacity: 0, y: 12, scale: 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.985 }}
-                transition={{ duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+                initial={reduced ? false : { opacity: 0, y: 14, rotateX: 6, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0, y: -12, scale: 0.97 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link href={`/work/${currentDemo.slug}`} className="block group">
                   <HighCraftLaptop
@@ -216,7 +228,7 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
                 </Link>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

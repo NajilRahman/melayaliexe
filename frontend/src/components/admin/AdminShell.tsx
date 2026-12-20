@@ -7,7 +7,7 @@ import {
   LayoutDashboard,
   Users,
   Share2,
-  FileCode2,
+  LayoutGrid,
   Settings,
   LogOut,
   ExternalLink,
@@ -29,7 +29,7 @@ const NAV_LINKS = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/leads', label: 'Leads CRM', icon: Users },
   { href: '/admin/integrations/meta', label: 'Meta Lead Ads', icon: Share2 },
-  { href: '/admin/cms', label: 'CMS & SEO Matrix', icon: FileCode2 },
+  { href: '/admin/cms', label: 'CMS & SEO Matrix', icon: LayoutGrid },
   { href: '/admin/settings', label: 'Brand & Security', icon: Settings },
 ];
 
@@ -100,9 +100,7 @@ export function AdminShell({
             <Link href="/admin">
               <BrandLogo theme="dark" />
             </Link>
-            <span className="clay-pill-dark rounded-full px-2 py-0.5 text-[10px] font-mono text-brand-lime font-bold">
-              ADMIN
-            </span>
+            <span className="text-[10px] font-mono text-brand-lime font-bold">ADMIN</span>
           </div>
 
           <nav className="space-y-2">
@@ -138,7 +136,7 @@ export function AdminShell({
           <Link
             href="/"
             target="_blank"
-            className="clay-pill-dark clay-press flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs text-neutral-200 hover:text-brand-lime"
+            className="clay-btn-secondary-dark clay-press flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs text-neutral-200 hover:text-brand-lime"
           >
             <span>View Live Site</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -161,7 +159,7 @@ export function AdminShell({
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden clay-pill rounded-xl p-2"
+                className="lg:hidden clay-btn-secondary rounded-xl p-2"
                 aria-label="Toggle admin menu"
               >
                 {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
