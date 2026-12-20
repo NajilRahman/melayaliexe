@@ -9,6 +9,16 @@ import { EstimatorConfig } from '../models/EstimatorConfig';
 import { triggerFrontendRevalidation } from '../services/revalidateService';
 import { evaluateSeoAeoReadiness } from '../utils/seoChecker';
 
+function stripMetaFields<T extends Record<string, unknown>>(body: T): Omit<T, '_id' | '__v' | 'createdAt' | 'updatedAt'> {
+  if (!body || typeof body !== 'object') return {} as Omit<T, '_id' | '__v' | 'createdAt' | 'updatedAt'>;
+  const { _id, __v, createdAt, updatedAt, ...clean } = body;
+  void _id;
+  void __v;
+  void createdAt;
+  void updatedAt;
+  return clean;
+}
+
 // --- SERVICES ---
 export async function listAllServices(_req: Request, res: Response): Promise<void> {
   const items = await ServicePage.find().sort({ displayOrder: 1, createdAt: -1 }).lean();
@@ -20,9 +30,10 @@ export async function listAllServices(_req: Request, res: Response): Promise<voi
 
 export async function upsertService(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
+  const payload = stripMetaFields(req.body);
   const item = id
-    ? await ServicePage.findByIdAndUpdate(id, req.body, { new: true, runValidators: true })
-    : await ServicePage.create(req.body);
+    ? await ServicePage.findByIdAndUpdate(id, payload, { new: true, runValidators: true })
+    : await ServicePage.create(payload);
   if (!item) {
     res.status(404).json({ success: false, message: 'Service not found' });
     return;
@@ -48,9 +59,10 @@ export async function listAllLocations(_req: Request, res: Response): Promise<vo
 
 export async function upsertLocation(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
+  const payload = stripMetaFields(req.body);
   const item = id
-    ? await LocationPage.findByIdAndUpdate(id, req.body, { new: true, runValidators: true })
-    : await LocationPage.create(req.body);
+    ? await LocationPage.findByIdAndUpdate(id, payload, { new: true, runValidators: true })
+    : await LocationPage.create(payload);
   if (!item) {
     res.status(404).json({ success: false, message: 'Location not found' });
     return;
@@ -73,9 +85,10 @@ export async function listAllProjects(_req: Request, res: Response): Promise<voi
 
 export async function upsertProject(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
+  const payload = stripMetaFields(req.body);
   const item = id
-    ? await Project.findByIdAndUpdate(id, req.body, { new: true, runValidators: true })
-    : await Project.create(req.body);
+    ? await Project.findByIdAndUpdate(id, payload, { new: true, runValidators: true })
+    : await Project.create(payload);
   if (!item) {
     res.status(404).json({ success: false, message: 'Project not found' });
     return;
@@ -101,9 +114,10 @@ export async function listAllPosts(_req: Request, res: Response): Promise<void> 
 
 export async function upsertPost(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
+  const payload = stripMetaFields(req.body);
   const item = id
-    ? await BlogPost.findByIdAndUpdate(id, req.body, { new: true, runValidators: true })
-    : await BlogPost.create(req.body);
+    ? await BlogPost.findByIdAndUpdate(id, payload, { new: true, runValidators: true })
+    : await BlogPost.create(payload);
   if (!item) {
     res.status(404).json({ success: false, message: 'Post not found' });
     return;
@@ -128,13 +142,12 @@ export async function getSiteSettings(_req: Request, res: Response): Promise<voi
 }
 
 export async function updateSiteSettings(req: Request, res: Response): Promise<void> {
-  let settings = await SiteSettings.findOne();
-  if (!settings) {
-    settings = await SiteSettings.create(req.body);
-  } else {
-    Object.assign(settings, req.body);
-    await settings.save();
-  }
+  const payload = stripMetaFields(req.body);
+  const settings = await SiteSettings.findOneAndUpdate(
+    {},
+    { $set: payload },
+    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+  );
   await triggerFrontendRevalidation(['/', '/contact', '/llms.txt', '/llms-full.txt']);
   res.json({ success: true, settings });
 }
@@ -146,12 +159,12 @@ export async function listRedirects(_req: Request, res: Response): Promise<void>
 }
 
 export async function createRedirect(req: Request, res: Response): Promise<void> {
-  const item = await RedirectRule.create(req.body);
+  const item = await RedirectRule.create(stripMetaFields(req.body));
   res.status(201).json({ success: true, item });
 }
 
 export async function updateRedirect(req: Request, res: Response): Promise<void> {
-  const item = await RedirectRule.findByIdAndUpdate(req.params.id, req.body, {
+  const item = await RedirectRule.findByIdAndUpdate(req.params.id, stripMetaFields(req.body), {
     new: true,
     runValidators: true,
   });
@@ -177,13 +190,12 @@ export async function getEstimatorConfig(_req: Request, res: Response): Promise<
 }
 
 export async function updateEstimatorConfig(req: Request, res: Response): Promise<void> {
-  let config = await EstimatorConfig.findOne();
-  if (!config) {
-    config = await EstimatorConfig.create(req.body);
-  } else {
-    Object.assign(config, req.body);
-    await config.save();
-  }
+  const payload = stripMetaFields(req.body);
+  const config = await EstimatorConfig.findOneAndUpdate(
+    {},
+    { $set: payload },
+    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+  );
   await triggerFrontendRevalidation(['/']);
   res.json({ success: true, config });
 }

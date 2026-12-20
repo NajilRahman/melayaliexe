@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { NextFunction, Request, RequestHandler, Response, Router } from 'express';
 import {
   createRedirect,
   deleteLocation,
@@ -26,42 +26,48 @@ import {
 import { uploadCmsImage } from '../controllers/uploadController';
 import { requireAdmin } from '../middlewares/authMiddleware';
 
+function safe(fn: (req: Request, res: Response) => Promise<void>): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    Promise.resolve(fn(req, res)).catch(next);
+  };
+}
+
 const router = Router();
 router.use(requireAdmin);
 
-router.get('/services', listAllServices);
-router.post('/services', upsertService);
-router.put('/services/:id', upsertService);
-router.delete('/services/:id', deleteService);
+router.get('/services', safe(listAllServices));
+router.post('/services', safe(upsertService));
+router.put('/services/:id', safe(upsertService));
+router.delete('/services/:id', safe(deleteService));
 
-router.get('/locations', listAllLocations);
-router.post('/locations', upsertLocation);
-router.put('/locations/:id', upsertLocation);
-router.delete('/locations/:id', deleteLocation);
+router.get('/locations', safe(listAllLocations));
+router.post('/locations', safe(upsertLocation));
+router.put('/locations/:id', safe(upsertLocation));
+router.delete('/locations/:id', safe(deleteLocation));
 
-router.get('/projects', listAllProjects);
-router.post('/projects', upsertProject);
-router.put('/projects/:id', upsertProject);
-router.delete('/projects/:id', deleteProject);
+router.get('/projects', safe(listAllProjects));
+router.post('/projects', safe(upsertProject));
+router.put('/projects/:id', safe(upsertProject));
+router.delete('/projects/:id', safe(deleteProject));
 
-router.get('/posts', listAllPosts);
-router.post('/posts', upsertPost);
-router.put('/posts/:id', upsertPost);
-router.delete('/posts/:id', deletePost);
+router.get('/posts', safe(listAllPosts));
+router.post('/posts', safe(upsertPost));
+router.put('/posts/:id', safe(upsertPost));
+router.delete('/posts/:id', safe(deletePost));
 
-router.get('/settings', getSiteSettings);
-router.put('/settings', updateSiteSettings);
+router.get('/settings', safe(getSiteSettings));
+router.put('/settings', safe(updateSiteSettings));
 
-router.get('/estimator', getEstimatorConfig);
-router.put('/estimator', updateEstimatorConfig);
+router.get('/estimator', safe(getEstimatorConfig));
+router.put('/estimator', safe(updateEstimatorConfig));
 
-router.get('/redirects', listRedirects);
-router.post('/redirects', createRedirect);
-router.put('/redirects/:id', updateRedirect);
-router.delete('/redirects/:id', deleteRedirect);
+router.get('/redirects', safe(listRedirects));
+router.post('/redirects', safe(createRedirect));
+router.put('/redirects/:id', safe(updateRedirect));
+router.delete('/redirects/:id', safe(deleteRedirect));
 
 router.post('/upload', uploadCmsImage);
-router.post('/seo-audit', runSeoAudit);
-router.post('/revalidate', revalidateAll);
+router.post('/seo-audit', safe(runSeoAudit));
+router.post('/revalidate', safe(revalidateAll));
 
 export default router;
