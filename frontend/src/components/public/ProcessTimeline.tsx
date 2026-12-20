@@ -3,12 +3,13 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ProcessStepItem } from '@/lib/types';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STEPS = [
+const FALLBACK_STEPS = [
   {
-    num: '01',
+    stepNumber: '01',
     title: 'Initial WhatsApp Brief',
     duration: 'Day 0 • 15 mins',
     summary:
@@ -16,7 +17,7 @@ const STEPS = [
     deliverable: 'Clear goal alignment without lengthy questionnaires.',
   },
   {
-    num: '02',
+    stepNumber: '02',
     title: 'Scope & Estimate',
     duration: 'Same Day',
     summary:
@@ -24,7 +25,7 @@ const STEPS = [
     deliverable: 'Written scope and fixed build quote.',
   },
   {
-    num: '03',
+    stepNumber: '03',
     title: 'Design & Interactive Prototype',
     duration: 'Day 1–2',
     summary:
@@ -32,7 +33,7 @@ const STEPS = [
     deliverable: 'Interactive staging preview link.',
   },
   {
-    num: '04',
+    stepNumber: '04',
     title: 'Development',
     duration: 'Day 2–6+',
     summary:
@@ -40,7 +41,7 @@ const STEPS = [
     deliverable: 'Full coded repository and database setup.',
   },
   {
-    num: '05',
+    stepNumber: '05',
     title: 'Testing & Optimisation',
     duration: 'Pre-Launch',
     summary:
@@ -48,7 +49,7 @@ const STEPS = [
     deliverable: 'Verified staging sign-off.',
   },
   {
-    num: '06',
+    stepNumber: '06',
     title: 'Launch & Handover',
     duration: 'Go-Live Day',
     summary:
@@ -57,8 +58,9 @@ const STEPS = [
   },
 ];
 
-export function ProcessTimeline() {
+export function ProcessTimeline({ steps }: { steps?: ProcessStepItem[] } = {}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const displaySteps = steps && steps.length > 0 ? steps : FALLBACK_STEPS;
 
   useEffect(() => {
     const prefersReduced =
@@ -103,14 +105,14 @@ export function ProcessTimeline() {
 
   return (
     <div ref={containerRef} className="space-y-6 perspective-stage">
-      {STEPS.map((step) => (
+      {displaySteps.map((step, idx) => (
         <div
-          key={step.num}
+          key={'_id' in step && typeof step._id === 'string' ? step._id : `${step.stepNumber}-${idx}`}
           className="process-step-card clay-card rounded-[28px] p-6 sm:p-8 grid gap-6 md:grid-cols-12 items-start"
         >
           <div className="md:col-span-3 flex md:flex-col justify-between gap-2">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono text-brand-ink">
-              {step.num}
+              {step.stepNumber}
             </span>
             <span className="text-xs font-mono text-brand-olive font-bold">{step.duration}</span>
           </div>

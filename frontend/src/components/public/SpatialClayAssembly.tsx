@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SpatialCardItem } from '@/lib/types';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SPATIAL_CARDS = [
+const DEFAULT_SPATIAL_CARDS: SpatialCardItem[] = [
   {
     step: '01',
     title: 'Chaya Brief',
@@ -43,7 +44,19 @@ const SPATIAL_CARDS = [
   },
 ];
 
-export function SpatialClayAssembly() {
+export function SpatialClayAssembly({
+  eyebrow = 'BUILD JOURNEY',
+  headline = 'Modular clay architecture that comes together fast.',
+  subtitle = 'From your first message to live search ranking, payments, and lead automation.',
+  cards: customCards,
+}: {
+  eyebrow?: string;
+  headline?: string;
+  subtitle?: string;
+  cards?: SpatialCardItem[];
+} = {}) {
+  const displayCards =
+    customCards && customCards.length > 0 ? customCards.slice(0, 4) : DEFAULT_SPATIAL_CARDS;
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardsRef = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -195,14 +208,12 @@ export function SpatialClayAssembly() {
       >
         <div ref={headerRef} className="max-w-2xl mb-8 lg:mb-12">
           <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-olive font-bold">
-            BUILD JOURNEY
+            {eyebrow}
           </div>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink leading-tight">
-            Modular clay architecture that comes together fast.
+            {headline}
           </h2>
-          <p className="mt-2 text-sm text-brand-slate">
-            From your first message to live search ranking, payments, and lead automation.
-          </p>
+          <p className="mt-2 text-sm text-brand-slate">{subtitle}</p>
 
           <div className="hidden lg:block mt-4 h-[2px] w-40 rounded-full bg-brand-border overflow-hidden">
             <div
@@ -215,9 +226,9 @@ export function SpatialClayAssembly() {
 
         {/* Open 3D Spatial Cards Grid (Zero outer dark container box) */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 preserve-3d">
-          {SPATIAL_CARDS.map((card, i) => (
+          {displayCards.map((card, i) => (
             <Link
-              key={card.step}
+              key={`${card.step}-${i}`}
               href={card.href}
               ref={(el) => {
                 cardsRef.current[i] = el;

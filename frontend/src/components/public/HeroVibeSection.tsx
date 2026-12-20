@@ -90,11 +90,9 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
     },
   };
 
-  const activeHeadline =
-    vibe === 'en'
-      ? fallbackCopy.en.headline
-      : settings?.heroCopy?.[vibe]?.headline || fallbackCopy[vibe].headline;
-  const activeSub = fallbackCopy[vibe].subheadline;
+  const activeEyebrow = settings?.heroCopy?.[vibe]?.badge || fallbackCopy[vibe].eyebrow;
+  const activeHeadline = settings?.heroCopy?.[vibe]?.headline || fallbackCopy[vibe].headline;
+  const activeSub = settings?.heroCopy?.[vibe]?.subheadline || fallbackCopy[vibe].subheadline;
   const activeCta = settings?.heroCopy?.[vibe]?.ctaPrimary || fallbackCopy[vibe].ctaPrimary;
 
   return (
@@ -103,7 +101,7 @@ export function HeroVibeSection({ settings }: { settings?: SiteSettingsItem | nu
         {/* Clean Minimal Eyebrow Text (No pill bubble, no pulsing dot) + Compact Segmented Language Control */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
           <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400">
-            {fallbackCopy[vibe].eyebrow}
+            {activeEyebrow}
           </p>
 
           <div

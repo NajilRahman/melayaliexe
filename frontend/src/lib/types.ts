@@ -120,6 +120,79 @@ export interface HeroShowcaseTab {
   chips: string[];
 }
 
+export interface ProcessStepItem {
+  _id: string;
+  stepNumber: string;
+  title: string;
+  duration: string;
+  summary: string;
+  deliverable: string;
+  displayOrder: number;
+  status: 'draft' | 'published';
+}
+
+export interface SpatialCardItem {
+  step: string;
+  title: string;
+  desc: string;
+  rate: string;
+  image: string;
+  href: string;
+}
+
+export interface StudioPrincipleItem {
+  code: string;
+  title: string;
+  desc: string;
+}
+
+export interface HomeContentConfig {
+  pricingEyebrow: string;
+  pricingHeadline: string;
+  spatialEyebrow: string;
+  spatialHeadline: string;
+  spatialSubtitle: string;
+  spatialCards: SpatialCardItem[];
+  workEyebrow: string;
+  workHeadline: string;
+  capabilitiesEyebrow: string;
+  capabilitiesHeadline: string;
+  keralaEyebrow: string;
+  keralaHeadline: string;
+  keralaMapImage: string;
+  studioCardEyebrow: string;
+  studioCardTitle: string;
+  studioCardBody: string;
+  studioCardImage: string;
+  guidesHeadline: string;
+  ctaEyebrow: string;
+  ctaHeadline: string;
+  homeFaqs: FaqItem[];
+}
+
+export interface StudioContentConfig {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroImage: string;
+  storyEyebrow: string;
+  storyTitle: string;
+  storyParagraphs: string[];
+  principles: StudioPrincipleItem[];
+  techStack: string[];
+  availabilityTitle: string;
+  availabilityBody: string;
+}
+
+export interface ProcessContentConfig {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  ctaEyebrow: string;
+  ctaTitle: string;
+  ctaLabel: string;
+}
+
 export interface EstimatorTier {
   id: string;
   label: string;
@@ -179,6 +252,9 @@ export interface SiteSettingsItem {
     ml: { badge: string; headline: string; subheadline: string; ctaPrimary: string };
   };
   heroShowcases?: HeroShowcaseTab[];
+  homeContent?: HomeContentConfig;
+  studioContent?: StudioContentConfig;
+  processContent?: ProcessContentConfig;
   sameAsLinks: string[];
   llmsCustomNotes: string;
   testimonials: Array<{

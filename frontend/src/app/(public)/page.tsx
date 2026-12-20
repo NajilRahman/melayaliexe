@@ -57,14 +57,18 @@ export default async function HomePage() {
   }>('/public/home');
 
   const settings = data?.settings;
+  const hc = settings?.homeContent;
   const packages = data?.packages?.length ? data.packages : data?.services || [];
   const disciplines = data?.disciplines || [];
   const locations = data?.locations || [];
   const projects = data?.projects || [];
   const posts = data?.posts || [];
+  const testimonials = settings?.testimonials || [];
+  const activeFaqs =
+    hc?.homeFaqs && hc.homeFaqs.length > 0 ? hc.homeFaqs : HOME_FAQS;
 
   const orgSchema = buildOrganizationSchema(settings);
-  const faqSchema = buildFaqSchema(HOME_FAQS);
+  const faqSchema = buildFaqSchema(activeFaqs);
 
   return (
     <>
@@ -84,10 +88,10 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-brand-olive font-bold">
-                PRICING • HOSTING &amp; DOMAIN SEPARATE
+                {hc?.pricingEyebrow || 'PRICING • HOSTING & DOMAIN SEPARATE'}
               </div>
               <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink">
-                Start at ₹999. Scale to Custom Software.
+                {hc?.pricingHeadline || 'Start at ₹999. Scale to Custom Software.'}
               </h2>
             </div>
             <Link
@@ -165,7 +169,12 @@ export default async function HomePage() {
       </section>
 
       {/* 03 — Open 3D Spatial Flying Build Assembly */}
-      <SpatialClayAssembly />
+      <SpatialClayAssembly
+        eyebrow={hc?.spatialEyebrow}
+        headline={hc?.spatialHeadline}
+        subtitle={hc?.spatialSubtitle}
+        cards={hc?.spatialCards}
+      />
 
       {/* 04 — Selected Work (Clay Stage Multi-Device Showcase) */}
       <section className="py-16">
@@ -174,10 +183,10 @@ export default async function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
-                  SELECTED CONCEPTS &amp; BUILDS
+                  {hc?.workEyebrow || 'SELECTED CONCEPTS & BUILDS'}
                 </div>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink">
-                  Crafted in clay. Built for speed.
+                  {hc?.workHeadline || 'Crafted in clay. Built for speed.'}
                 </h2>
               </div>
               <Link
@@ -248,10 +257,10 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
-                CAPABILITIES
+                {hc?.capabilitiesEyebrow || 'CAPABILITIES'}
               </div>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
-                Six core services. Zero bloat.
+                {hc?.capabilitiesHeadline || 'Six core services. Zero bloat.'}
               </h2>
             </div>
             <Link
@@ -299,14 +308,14 @@ export default async function HomePage() {
             <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-brand-olive font-bold">
                 <MapPin className="h-3.5 w-3.5" />
-                ALL 14 KERALA DISTRICTS
+                {hc?.keralaEyebrow || 'ALL 14 KERALA DISTRICTS'}
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-ink">
-                Local SEO engineered across Kerala.
+                {hc?.keralaHeadline || 'Local SEO engineered across Kerala.'}
               </h2>
               <div className="clay-stage rounded-[24px] overflow-hidden p-2">
                 <img
-                  src="/images/clay-kerala-map.jpg"
+                  src={hc?.keralaMapImage || '/images/clay-kerala-map.jpg'}
                   alt="Sculpted 3D clay diorama of Kerala districts"
                   className="w-full h-48 sm:h-56 object-cover rounded-[18px]"
                 />
@@ -339,21 +348,21 @@ export default async function HomePage() {
           <div className="clay-obsidian rounded-[30px] text-white p-7 space-y-5">
             <div className="rounded-[22px] overflow-hidden border border-white/10">
               <img
-                src="/images/studio-desk.jpg"
+                src={hc?.studioCardImage || '/images/studio-desk.jpg'}
                 alt="Malayali.exe 3D Clay Studio Desk"
                 className="w-full h-48 object-cover"
               />
             </div>
             <div className="space-y-2">
               <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brand-lime font-bold">
-                INDEPENDENT STUDIO
+                {hc?.studioCardEyebrow || 'INDEPENDENT STUDIO'}
               </div>
               <h2 className="text-2xl font-extrabold">
-                Direct engineering. Zero agency overhead.
+                {hc?.studioCardTitle || 'Direct engineering. Zero agency overhead.'}
               </h2>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Speak directly with the builder from brief to launch across Next.js, MERN, and Kerala
-                SEO.
+                {hc?.studioCardBody ||
+                  'Speak directly with the builder from brief to launch across Next.js, MERN, and Kerala SEO.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -375,7 +384,9 @@ export default async function HomePage() {
 
         <RevealBlock direction="right" className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-brand-ink">Kerala Business Guides</h2>
+            <h2 className="text-2xl font-extrabold text-brand-ink">
+              {hc?.guidesHeadline || 'Kerala Business Guides'}
+            </h2>
             <Link href="/guides" className="text-xs font-bold text-brand-olive hover:underline">
               All Guides →
             </Link>
@@ -398,7 +409,7 @@ export default async function HomePage() {
           </div>
 
           <div className="pt-2 space-y-2.5">
-            {HOME_FAQS.slice(0, 3).map((faq) => (
+            {activeFaqs.slice(0, 4).map((faq) => (
               <details
                 key={faq.question}
                 className="group clay-card-sm rounded-[20px] px-5 py-4"
@@ -418,16 +429,31 @@ export default async function HomePage() {
         </RevealBlock>
       </section>
 
+      {testimonials.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
+          <div className="grid gap-5 md:grid-cols-3">
+            {testimonials.map((t, idx) => (
+              <div key={`${t.name}-${idx}`} className="clay-card rounded-[26px] p-6 space-y-3">
+                <p className="text-sm text-brand-ink leading-relaxed">“{t.quote}”</p>
+                <div className="text-xs font-mono text-brand-olive font-bold">
+                  {t.name} • {t.business} ({t.district})
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 09 — Final Project Brief */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <RevealBlock>
           <div className="clay-card rounded-[30px] p-6 sm:p-10">
             <div className="text-center mb-8">
               <div className="text-[11px] font-mono uppercase tracking-[0.16em] font-bold text-brand-olive">
-                START YOUR PROJECT
+                {hc?.ctaEyebrow || 'START YOUR PROJECT'}
               </div>
               <h2 className="mt-2 text-3xl font-extrabold text-brand-ink">
-                Ready to build? Send a quick brief.
+                {hc?.ctaHeadline || 'Ready to build? Send a quick brief.'}
               </h2>
             </div>
             <LeadCaptureForm whatsappNumber={settings?.whatsappNumber} compact />

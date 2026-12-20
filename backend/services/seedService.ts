@@ -9,6 +9,7 @@ import { Project } from '../models/Project';
 import { ServicePage } from '../models/ServicePage';
 import { SiteSettings } from '../models/SiteSettings';
 import { EstimatorConfig } from '../models/EstimatorConfig';
+import { ProcessStep } from '../models/ProcessStep';
 import { WebhookLog } from '../models/WebhookLog';
 
 const SERVICES_SEED = [
@@ -1332,6 +1333,7 @@ export async function ensureSeeded(forceRefreshContent = false): Promise<void> {
     await Promise.all([
       SiteSettings.deleteMany({}),
       EstimatorConfig.deleteMany({}),
+      ProcessStep.deleteMany({}),
       ServicePage.deleteMany({}),
       LocationPage.deleteMany({}),
       Project.deleteMany({}),
@@ -1410,6 +1412,74 @@ export async function ensureSeeded(forceRefreshContent = false): Promise<void> {
       ],
       testimonials: [],
     });
+  }
+
+  // 2c. Seed Process Steps (01-06 Execution Journey)
+  const stepCount = await ProcessStep.countDocuments();
+  if (stepCount === 0) {
+    await ProcessStep.insertMany([
+      {
+        stepNumber: '01',
+        title: 'Initial WhatsApp Brief',
+        duration: 'Day 0 • 15 mins',
+        summary:
+          'Share your business name, Instagram or Google link, district, and goal directly on WhatsApp or our brief form.',
+        deliverable: 'Clear goal alignment without lengthy questionnaires.',
+        displayOrder: 1,
+        status: 'published',
+      },
+      {
+        stepNumber: '02',
+        title: 'Scope & Estimate',
+        duration: 'Same Day',
+        summary:
+          'Lock exact deliverables, package tier (₹999 Starter, ₹2,999 Business, ₹4,999 Store, or ₹9,999+ Software), timeline, and hosting notes.',
+        deliverable: 'Written scope and fixed build quote.',
+        displayOrder: 2,
+        status: 'published',
+      },
+      {
+        stepNumber: '03',
+        title: 'Design & Interactive Prototype',
+        duration: 'Day 1–2',
+        summary:
+          'Review a mobile + desktop layout featuring your brand colors, English/Malayalam type, and interactive structure.',
+        deliverable: 'Interactive staging preview link.',
+        displayOrder: 3,
+        status: 'published',
+      },
+      {
+        stepNumber: '04',
+        title: 'Development',
+        duration: 'Day 2–6+',
+        summary:
+          'Clean Next.js frontend, Express MVC + MongoDB backend, WhatsApp CTA routing, Meta webhooks, and local SEO schema.',
+        deliverable: 'Full coded repository and database setup.',
+        displayOrder: 4,
+        status: 'published',
+      },
+      {
+        stepNumber: '05',
+        title: 'Testing & Optimisation',
+        duration: 'Pre-Launch',
+        summary:
+          'Verify 375px mobile through 1440px desktop layouts, 4G load speeds, structured data, and live inquiry routing.',
+        deliverable: 'Verified staging sign-off.',
+        displayOrder: 5,
+        status: 'published',
+      },
+      {
+        stepNumber: '06',
+        title: 'Launch & Handover',
+        duration: 'Go-Live Day',
+        summary:
+          'Domain DNS setup, SSL activation, Search Console sitemap indexing, Admin walkthrough, and complete ownership transfer.',
+        deliverable: 'Live site, credentials, and source ownership.',
+        displayOrder: 6,
+        status: 'published',
+      },
+    ]);
+    console.log('[Seed] Inserted 6 Process Steps');
   }
 
   // 2b. Seed Advanced Estimator Config

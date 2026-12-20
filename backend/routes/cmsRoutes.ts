@@ -3,6 +3,7 @@ import {
   createRedirect,
   deleteLocation,
   deletePost,
+  deleteProcessStep,
   deleteProject,
   deleteRedirect,
   deleteService,
@@ -10,6 +11,7 @@ import {
   getSiteSettings,
   listAllLocations,
   listAllPosts,
+  listAllProcessSteps,
   listAllProjects,
   listAllServices,
   listRedirects,
@@ -20,6 +22,7 @@ import {
   updateSiteSettings,
   upsertLocation,
   upsertPost,
+  upsertProcessStep,
   upsertProject,
   upsertService,
 } from '../controllers/cmsController';
@@ -60,6 +63,11 @@ router.put('/settings', safe(updateSiteSettings));
 
 router.get('/estimator', safe(getEstimatorConfig));
 router.put('/estimator', safe(updateEstimatorConfig));
+
+router.get('/process', safe(listAllProcessSteps));
+router.post('/process', safe(upsertProcessStep));
+router.put('/process/:id', safe(upsertProcessStep));
+router.delete('/process/:id', safe(deleteProcessStep));
 
 router.get('/redirects', safe(listRedirects));
 router.post('/redirects', safe(createRedirect));

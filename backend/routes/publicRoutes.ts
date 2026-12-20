@@ -11,8 +11,10 @@ import {
   getPublicProjects,
   getPublicRedirects,
   getPublicEstimatorConfig,
+  getPublicProcess,
   getPublicServiceBySlug,
   getPublicServices,
+  getPublicStudio,
 } from '../controllers/publicController';
 import { submitPublicLead } from '../controllers/leadController';
 
@@ -38,6 +40,8 @@ router.get('/posts/:slug', getPublicPostBySlug);
 router.get('/llms-data', getPublicLlmsData);
 router.get('/redirects', getPublicRedirects);
 router.get('/estimator', getPublicEstimatorConfig);
+router.get('/process', getPublicProcess);
+router.get('/studio', getPublicStudio);
 router.post('/leads', leadLimiter, submitPublicLead);
 
 export default router;

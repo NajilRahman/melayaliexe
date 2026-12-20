@@ -8,7 +8,6 @@ import {
   AlertCircle,
   Trash2,
   Save,
-  ExternalLink,
   Loader2,
   X,
 } from 'lucide-react';
@@ -20,12 +19,23 @@ import {
   EstimatorConfigItem,
   FaqItem,
   LocationItem,
+  ProcessStepItem,
   ProjectItem,
   SeoAuditResult,
   ServiceItem,
+  SiteSettingsItem,
 } from '@/lib/types';
 
-type CmsTab = 'services' | 'projects' | 'locations' | 'posts' | 'estimator' | 'redirects';
+type CmsTab =
+  | 'services'
+  | 'projects'
+  | 'process'
+  | 'home'
+  | 'studio'
+  | 'locations'
+  | 'posts'
+  | 'estimator'
+  | 'redirects';
 
 interface RedirectItem {
   _id: string;
@@ -139,6 +149,8 @@ export default function AdminCmsPage() {
   const [locations, setLocations] = useState<LocationItem[]>([]);
   const [posts, setPosts] = useState<BlogPostItem[]>([]);
   const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [processSteps, setProcessSteps] = useState<ProcessStepItem[]>([]);
+  const [siteSettings, setSiteSettings] = useState<SiteSettingsItem | null>(null);
   const [redirects, setRedirects] = useState<RedirectItem[]>([]);
   const [estimator, setEstimator] = useState<EstimatorConfigItem | null>(null);
 
@@ -157,13 +169,15 @@ export default function AdminCmsPage() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [s, l, p, pr, rd, est] = await Promise.all([
+      const [s, l, p, pr, rd, est, ps, st] = await Promise.all([
         clientApi<{ items: ServiceItem[] }>('/admin/cms/services'),
         clientApi<{ items: LocationItem[] }>('/admin/cms/locations'),
         clientApi<{ items: BlogPostItem[] }>('/admin/cms/posts'),
         clientApi<{ items: ProjectItem[] }>('/admin/cms/projects'),
         clientApi<{ items: RedirectItem[] }>('/admin/cms/redirects'),
         clientApi<{ config: EstimatorConfigItem }>('/admin/cms/estimator'),
+        clientApi<{ items: ProcessStepItem[] }>('/admin/cms/process'),
+        clientApi<{ settings: SiteSettingsItem }>('/admin/cms/settings'),
       ]);
       setServices(s.items || []);
       setLocations(l.items || []);
@@ -171,6 +185,8 @@ export default function AdminCmsPage() {
       setProjects(pr.items || []);
       setRedirects(rd.items || []);
       setEstimator(est.config || null);
+      setProcessSteps(ps.items || []);
+      setSiteSettings(st.settings || null);
     } finally {
       setLoading(false);
     }
@@ -194,7 +210,7 @@ export default function AdminCmsPage() {
 
   function openEditor(item: Record<string, unknown>) {
     setEditingItem({ ...item });
-    if (tab !== 'projects' && tab !== 'redirects' && tab !== 'estimator') {
+    if (tab !== 'projects' && tab !== 'process' && tab !== 'redirects' && tab !== 'estimator') {
       void runAuditPreview(item);
     } else {
       setAudit(null);
@@ -288,6 +304,17 @@ export default function AdminCmsPage() {
         featured: true,
         status: 'published',
       });
+    } else if (tab === 'process') {
+      const nextNum = String(processSteps.length + 1).padStart(2, '0');
+      openEditor({
+        stepNumber: nextNum,
+        title: 'New Execution Step',
+        duration: 'Same Day',
+        summary: 'Describe what happens in this project stage.',
+        deliverable: 'Clear client deliverable.',
+        displayOrder: processSteps.length + 1,
+        status: 'published',
+      });
     }
   }
 
@@ -302,6 +329,7 @@ export default function AdminCmsPage() {
         locations: '/admin/cms/locations',
         posts: '/admin/cms/posts',
         projects: '/admin/cms/projects',
+        process: '/admin/cms/process',
       };
       const base = endpointMap[tab];
       await clientApi(id ? `${base}/${id}` : base, {
@@ -310,6 +338,29 @@ export default function AdminCmsPage() {
       });
       setEditingItem(null);
       setStatusMsg('Saved & refreshed live Next.js pages.');
+      await loadAll();
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Save failed');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleSaveSiteSection(e: React.FormEvent, label: string) {
+    e.preventDefault();
+    if (!siteSettings) return;
+    setSaving(true);
+    setStatusMsg('');
+    try {
+      await clientApi('/admin/cms/settings', {
+        method: 'PUT',
+        body: JSON.stringify({
+          homeContent: siteSettings.homeContent,
+          studioContent: siteSettings.studioContent,
+          processContent: siteSettings.processContent,
+        }),
+      });
+      setStatusMsg(`${label} saved and published live!`);
       await loadAll();
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Save failed');
@@ -373,11 +424,11 @@ export default function AdminCmsPage() {
           >
             <RefreshCw className="h-3.5 w-3.5" /> Refresh Cache
           </button>
-          {tab !== 'redirects' && tab !== 'estimator' && (
+          {tab !== 'redirects' && tab !== 'estimator' && tab !== 'home' && tab !== 'studio' && (
             <button
               type="button"
               onClick={createBlankForTab}
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand-void px-4 py-2 text-xs font-bold text-brand-lime"
+              className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold"
             >
               <Plus className="h-3.5 w-3.5" /> New Entry
             </button>
@@ -396,9 +447,12 @@ export default function AdminCmsPage() {
           [
             { id: 'services', label: `Services (${services.length})` },
             { id: 'projects', label: `Work / Portfolio (${projects.length})` },
+            { id: 'process', label: `Process (${processSteps.length})` },
+            { id: 'home', label: 'Home & Spatial Cards' },
+            { id: 'studio', label: 'About Studio Page' },
             { id: 'locations', label: `Kerala Districts (${locations.length})` },
             { id: 'posts', label: `Guides (${posts.length})` },
-            { id: 'estimator', label: 'Estimator Pricing & Modules' },
+            { id: 'estimator', label: 'Estimator' },
             { id: 'redirects', label: `301 Redirects (${redirects.length})` },
           ] as Array<{ id: CmsTab; label: string }>
         ).map((t) => (
@@ -786,6 +840,552 @@ export default function AdminCmsPage() {
             {saving ? 'Saving Estimator...' : 'Save Estimator Configuration'}
           </button>
         </form>
+      ) : tab === 'home' && siteSettings?.homeContent ? (
+        <form
+          onSubmit={(e) => void handleSaveSiteSection(e, 'Homepage Content & Spatial Cards')}
+          className="space-y-6 text-xs"
+        >
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <h2 className="text-base font-extrabold">Homepage Section Headings &amp; Visuals</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Pricing Eyebrow</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.pricingEyebrow}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, pricingEyebrow: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Pricing Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.pricingHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, pricingHeadline: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Selected Work Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.workHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, workHeadline: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Capabilities Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.capabilitiesHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: {
+                        ...siteSettings.homeContent!,
+                        capabilitiesHeadline: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Kerala Map Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.keralaHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, keralaHeadline: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Final Brief Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.ctaHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, ctaHeadline: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-brand-border">
+              <ImageUploadInput
+                label="Kerala 14-District Clay Map Visual"
+                value={siteSettings.homeContent.keralaMapImage}
+                onChange={(url) =>
+                  setSiteSettings({
+                    ...siteSettings,
+                    homeContent: { ...siteSettings.homeContent!, keralaMapImage: url },
+                  })
+                }
+              />
+              <ImageUploadInput
+                label="Homepage Studio Card Image"
+                value={siteSettings.homeContent.studioCardImage}
+                onChange={(url) =>
+                  setSiteSettings({
+                    ...siteSettings,
+                    homeContent: { ...siteSettings.homeContent!, studioCardImage: url },
+                  })
+                }
+              />
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Studio Card Title</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.studioCardTitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, studioCardTitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Studio Card Copy</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.studioCardBody}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, studioCardBody: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-extrabold">Spatial Build Journey Cards (Scroll Section)</h2>
+              <button
+                type="button"
+                onClick={() =>
+                  setSiteSettings({
+                    ...siteSettings,
+                    homeContent: {
+                      ...siteSettings.homeContent!,
+                      spatialCards: [
+                        ...(siteSettings.homeContent!.spatialCards || []),
+                        {
+                          step: `0${(siteSettings.homeContent!.spatialCards || []).length + 1}`,
+                          title: 'New Stage',
+                          desc: 'Short step summary.',
+                          rate: 'Custom',
+                          image: '/images/studio-desk.jpg',
+                          href: '/contact',
+                        },
+                      ],
+                    },
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-full bg-brand-tint px-3 py-1 font-bold text-brand-olive"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Card
+              </button>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Journey Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.spatialHeadline}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, spatialHeadline: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Journey Subtitle</label>
+                <input
+                  type="text"
+                  value={siteSettings.homeContent.spatialSubtitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      homeContent: { ...siteSettings.homeContent!, spatialSubtitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {(siteSettings.homeContent.spatialCards || []).map((card, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-brand-border bg-brand-canvas p-4 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-bold text-brand-olive">Card {card.step}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSiteSettings({
+                          ...siteSettings,
+                          homeContent: {
+                            ...siteSettings.homeContent!,
+                            spatialCards: siteSettings.homeContent!.spatialCards.filter(
+                              (_, i) => i !== idx
+                            ),
+                          },
+                        })
+                      }
+                      className="text-red-500"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      placeholder="Step (01)"
+                      value={card.step}
+                      onChange={(e) => {
+                        const next = [...siteSettings.homeContent!.spatialCards];
+                        next[idx] = { ...card, step: e.target.value };
+                        setSiteSettings({
+                          ...siteSettings,
+                          homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                        });
+                      }}
+                      className="rounded-lg border border-brand-border bg-white px-2.5 py-1.5 font-mono"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Rate tag"
+                      value={card.rate}
+                      onChange={(e) => {
+                        const next = [...siteSettings.homeContent!.spatialCards];
+                        next[idx] = { ...card, rate: e.target.value };
+                        setSiteSettings({
+                          ...siteSettings,
+                          homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                        });
+                      }}
+                      className="rounded-lg border border-brand-border bg-white px-2.5 py-1.5 font-mono"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Title"
+                    value={card.title}
+                    onChange={(e) => {
+                      const next = [...siteSettings.homeContent!.spatialCards];
+                      next[idx] = { ...card, title: e.target.value };
+                      setSiteSettings({
+                        ...siteSettings,
+                        homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                      });
+                    }}
+                    className="w-full rounded-lg border border-brand-border bg-white px-2.5 py-1.5 font-bold"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Short description"
+                    value={card.desc}
+                    onChange={(e) => {
+                      const next = [...siteSettings.homeContent!.spatialCards];
+                      next[idx] = { ...card, desc: e.target.value };
+                      setSiteSettings({
+                        ...siteSettings,
+                        homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                      });
+                    }}
+                    className="w-full rounded-lg border border-brand-border bg-white px-2.5 py-1.5"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Link path (e.g. /process)"
+                    value={card.href}
+                    onChange={(e) => {
+                      const next = [...siteSettings.homeContent!.spatialCards];
+                      next[idx] = { ...card, href: e.target.value };
+                      setSiteSettings({
+                        ...siteSettings,
+                        homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                      });
+                    }}
+                    className="w-full rounded-lg border border-brand-border bg-white px-2.5 py-1.5 font-mono"
+                  />
+                  <ImageUploadInput
+                    label="Card Diorama Image"
+                    value={card.image}
+                    onChange={(url) => {
+                      const next = [...siteSettings.homeContent!.spatialCards];
+                      next[idx] = { ...card, image: url };
+                      setSiteSettings({
+                        ...siteSettings,
+                        homeContent: { ...siteSettings.homeContent!, spatialCards: next },
+                      });
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <FaqListEditor
+            faqs={siteSettings.homeContent.homeFaqs || []}
+            onChange={(next) =>
+              setSiteSettings({
+                ...siteSettings,
+                homeContent: { ...siteSettings.homeContent!, homeFaqs: next },
+              })
+            }
+          />
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="clay-lime clay-press inline-flex items-center gap-2 rounded-2xl px-7 py-3 font-extrabold"
+          >
+            <Save className="h-4 w-4" />
+            {saving ? 'Saving Homepage...' : 'Save Homepage & Spatial Content'}
+          </button>
+        </form>
+      ) : tab === 'studio' && siteSettings?.studioContent ? (
+        <form
+          onSubmit={(e) => void handleSaveSiteSection(e, 'About Studio Content')}
+          className="space-y-6 text-xs"
+        >
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <h2 className="text-base font-extrabold">Studio Hero &amp; Story (/studio)</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Hero Eyebrow</label>
+                <input
+                  type="text"
+                  value={siteSettings.studioContent.heroEyebrow}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      studioContent: { ...siteSettings.studioContent!, heroEyebrow: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-brand-slate mb-1">Story Title</label>
+                <input
+                  type="text"
+                  value={siteSettings.studioContent.storyTitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      studioContent: { ...siteSettings.studioContent!, storyTitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block font-semibold text-brand-slate mb-1">Hero Headline</label>
+                <input
+                  type="text"
+                  value={siteSettings.studioContent.heroTitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      studioContent: { ...siteSettings.studioContent!, heroTitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2 font-bold"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block font-semibold text-brand-slate mb-1">Hero Description</label>
+                <textarea
+                  rows={2}
+                  value={siteSettings.studioContent.heroDescription}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      studioContent: {
+                        ...siteSettings.studioContent!,
+                        heroDescription: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+            </div>
+            <ImageUploadInput
+              label="Studio Desk Image"
+              value={siteSettings.studioContent.heroImage}
+              onChange={(url) =>
+                setSiteSettings({
+                  ...siteSettings,
+                  studioContent: { ...siteSettings.studioContent!, heroImage: url },
+                })
+              }
+            />
+            <LinesEditor
+              label="Why Kerala Story Paragraphs"
+              values={siteSettings.studioContent.storyParagraphs || []}
+              onChange={(next) =>
+                setSiteSettings({
+                  ...siteSettings,
+                  studioContent: { ...siteSettings.studioContent!, storyParagraphs: next },
+                })
+              }
+            />
+            <LinesEditor
+              label="Core Technology Stack"
+              values={siteSettings.studioContent.techStack || []}
+              onChange={(next) =>
+                setSiteSettings({
+                  ...siteSettings,
+                  studioContent: { ...siteSettings.studioContent!, techStack: next },
+                })
+              }
+            />
+          </div>
+
+          <div className="clay-card rounded-[28px] p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-extrabold">Working Principles</h2>
+              <button
+                type="button"
+                onClick={() =>
+                  setSiteSettings({
+                    ...siteSettings,
+                    studioContent: {
+                      ...siteSettings.studioContent!,
+                      principles: [
+                        ...(siteSettings.studioContent!.principles || []),
+                        {
+                          code: `0${(siteSettings.studioContent!.principles || []).length + 1}`,
+                          title: 'New Principle',
+                          desc: 'Explain how we work.',
+                        },
+                      ],
+                    },
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-full bg-brand-tint px-3 py-1 font-bold text-brand-olive"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Principle
+              </button>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {(siteSettings.studioContent.principles || []).map((pr, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-brand-border bg-brand-canvas p-4 space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <input
+                      type="text"
+                      value={pr.code}
+                      onChange={(e) => {
+                        const next = [...siteSettings.studioContent!.principles];
+                        next[idx] = { ...pr, code: e.target.value };
+                        setSiteSettings({
+                          ...siteSettings,
+                          studioContent: { ...siteSettings.studioContent!, principles: next },
+                        });
+                      }}
+                      className="w-16 rounded-lg border border-brand-border bg-white px-2 py-1 font-mono font-bold text-brand-olive"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSiteSettings({
+                          ...siteSettings,
+                          studioContent: {
+                            ...siteSettings.studioContent!,
+                            principles: siteSettings.studioContent!.principles.filter(
+                              (_, i) => i !== idx
+                            ),
+                          },
+                        })
+                      }
+                      className="text-red-500"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    value={pr.title}
+                    onChange={(e) => {
+                      const next = [...siteSettings.studioContent!.principles];
+                      next[idx] = { ...pr, title: e.target.value };
+                      setSiteSettings({
+                        ...siteSettings,
+                        studioContent: { ...siteSettings.studioContent!, principles: next },
+                      });
+                    }}
+                    className="w-full rounded-lg border border-brand-border bg-white px-2.5 py-1.5 font-bold"
+                  />
+                  <textarea
+                    rows={2}
+                    value={pr.desc}
+                    onChange={(e) => {
+                      const next = [...siteSettings.studioContent!.principles];
+                      next[idx] = { ...pr, desc: e.target.value };
+                      setSiteSettings({
+                        ...siteSettings,
+                        studioContent: { ...siteSettings.studioContent!, principles: next },
+                      });
+                    }}
+                    className="w-full rounded-lg border border-brand-border bg-white px-2.5 py-1.5"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="clay-lime clay-press inline-flex items-center gap-2 rounded-2xl px-7 py-3 font-extrabold"
+          >
+            <Save className="h-4 w-4" />
+            {saving ? 'Saving Studio...' : 'Save Studio Content'}
+          </button>
+        </form>
       ) : tab === 'redirects' ? (
         <div className="grid gap-6 lg:grid-cols-12">
           <form
@@ -859,13 +1459,92 @@ export default function AdminCmsPage() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12 items-start">
+        <div className="space-y-6">
+          {tab === 'process' && siteSettings?.processContent && !editingItem && (
+            <form
+              onSubmit={(e) => void handleSaveSiteSection(e, 'Process Page Header & CTA')}
+              className="clay-card rounded-[28px] p-6 space-y-4 text-xs"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-extrabold">Process Page Header &amp; CTA (/process)</h2>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 font-extrabold"
+                >
+                  <Save className="h-3.5 w-3.5" /> Save Header
+                </button>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  placeholder="Hero Title"
+                  value={siteSettings.processContent.heroTitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      processContent: { ...siteSettings.processContent!, heroTitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2 font-bold"
+                />
+                <input
+                  type="text"
+                  placeholder="CTA Title"
+                  value={siteSettings.processContent.ctaTitle}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      processContent: { ...siteSettings.processContent!, ctaTitle: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+                <input
+                  type="text"
+                  placeholder="Hero Description"
+                  value={siteSettings.processContent.heroDescription}
+                  onChange={(e) =>
+                    setSiteSettings({
+                      ...siteSettings,
+                      processContent: {
+                        ...siteSettings.processContent!,
+                        heroDescription: e.target.value,
+                      },
+                    })
+                  }
+                  className="sm:col-span-2 w-full rounded-xl border border-brand-border px-3 py-2"
+                />
+              </div>
+            </form>
+          )}
+
+          <div className="grid gap-6 lg:grid-cols-12 items-start">
           {/* Items List */}
           <div
             className={`${
               editingItem ? 'lg:col-span-5' : 'lg:col-span-12'
             } grid gap-3 sm:grid-cols-2 ${editingItem ? '!grid-cols-1' : 'xl:grid-cols-3'}`}
           >
+            {tab === 'process' &&
+              processSteps.map((st) => (
+                <div
+                  key={st._id}
+                  onClick={() => openEditor(st as unknown as Record<string, unknown>)}
+                  className={`cursor-pointer rounded-2xl border p-4 transition-all space-y-1.5 ${
+                    editingItem?._id === st._id
+                      ? 'border-brand-olive bg-brand-tint/30'
+                      : 'border-brand-border bg-white hover:border-brand-olive'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span className="font-bold text-brand-olive">Step {st.stepNumber}</span>
+                    <span className="text-brand-slate">{st.duration}</span>
+                  </div>
+                  <div className="font-bold text-sm">{st.title}</div>
+                  <div className="text-xs text-brand-slate line-clamp-2">{st.summary}</div>
+                </div>
+              ))}
             {tab === 'services' &&
               services.map((s) => (
                 <div
@@ -1020,16 +1699,18 @@ export default function AdminCmsPage() {
 
               {/* Common Fields */}
               <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="block font-semibold text-brand-slate mb-1">Slug *</label>
-                  <input
-                    type="text"
-                    required
-                    value={String(editingItem.slug || '')}
-                    onChange={(e) => setEditingItem({ ...editingItem, slug: e.target.value })}
-                    className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
-                  />
-                </div>
+                {editingItem.slug !== undefined && (
+                  <div>
+                    <label className="block font-semibold text-brand-slate mb-1">Slug *</label>
+                    <input
+                      type="text"
+                      required
+                      value={String(editingItem.slug || '')}
+                      onChange={(e) => setEditingItem({ ...editingItem, slug: e.target.value })}
+                      className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
+                    />
+                  </div>
+                )}
                 <div>
                   <label className="block font-semibold text-brand-slate mb-1">Status</label>
                   <select
@@ -1055,6 +1736,71 @@ export default function AdminCmsPage() {
                   </div>
                 )}
               </div>
+
+              {/* PROCESS STEP SPECIFIC FIELDS */}
+              {tab === 'process' && (
+                <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div>
+                      <label className="block font-semibold text-brand-slate mb-1">Step Number</label>
+                      <input
+                        type="text"
+                        required
+                        value={String(editingItem.stepNumber || '')}
+                        onChange={(e) =>
+                          setEditingItem({ ...editingItem, stepNumber: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-brand-border px-3 py-2 font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-brand-slate mb-1">Duration</label>
+                      <input
+                        type="text"
+                        required
+                        value={String(editingItem.duration || '')}
+                        onChange={(e) =>
+                          setEditingItem({ ...editingItem, duration: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-brand-border px-3 py-2"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-brand-slate mb-1">Display Order</label>
+                      <input
+                        type="number"
+                        value={Number(editingItem.displayOrder || 1)}
+                        onChange={(e) =>
+                          setEditingItem({ ...editingItem, displayOrder: Number(e.target.value) })
+                        }
+                        className="w-full rounded-xl border border-brand-border px-3 py-2"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-brand-slate mb-1">Summary</label>
+                    <textarea
+                      rows={3}
+                      required
+                      value={String(editingItem.summary || '')}
+                      onChange={(e) => setEditingItem({ ...editingItem, summary: e.target.value })}
+                      className="w-full rounded-xl border border-brand-border px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-brand-slate mb-1">Deliverable</label>
+                    <input
+                      type="text"
+                      required
+                      value={String(editingItem.deliverable || '')}
+                      onChange={(e) =>
+                        setEditingItem({ ...editingItem, deliverable: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-brand-border px-3 py-2"
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* SERVICE SPECIFIC FIELDS */}
               {tab === 'services' && (
@@ -1555,13 +2301,14 @@ export default function AdminCmsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand-void py-3 text-xs font-bold text-brand-lime"
+                className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl py-3 text-xs font-extrabold"
               >
                 <Save className="h-4 w-4" />
                 {saving ? 'Publishing...' : 'Save & Publish to Live Site'}
               </button>
             </form>
           )}
+          </div>
         </div>
       )}
     </AdminShell>

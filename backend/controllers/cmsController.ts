@@ -6,6 +6,7 @@ import { BlogPost } from '../models/BlogPost';
 import { RedirectRule } from '../models/RedirectRule';
 import { SiteSettings } from '../models/SiteSettings';
 import { EstimatorConfig } from '../models/EstimatorConfig';
+import { ProcessStep } from '../models/ProcessStep';
 import { triggerFrontendRevalidation } from '../services/revalidateService';
 import { evaluateSeoAeoReadiness } from '../utils/seoChecker';
 
@@ -148,8 +149,44 @@ export async function updateSiteSettings(req: Request, res: Response): Promise<v
     { $set: payload },
     { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
   );
-  await triggerFrontendRevalidation(['/', '/contact', '/llms.txt', '/llms-full.txt']);
+  await triggerFrontendRevalidation([
+    '/',
+    '/work',
+    '/services',
+    '/studio',
+    '/process',
+    '/guides',
+    '/contact',
+    '/llms.txt',
+    '/llms-full.txt',
+  ]);
   res.json({ success: true, settings });
+}
+
+// --- PROCESS STEPS ---
+export async function listAllProcessSteps(_req: Request, res: Response): Promise<void> {
+  const items = await ProcessStep.find().sort({ displayOrder: 1, stepNumber: 1 }).lean();
+  res.json({ success: true, items });
+}
+
+export async function upsertProcessStep(req: Request, res: Response): Promise<void> {
+  const { id } = req.params;
+  const payload = stripMetaFields(req.body);
+  const item = id
+    ? await ProcessStep.findByIdAndUpdate(id, payload, { new: true, runValidators: true })
+    : await ProcessStep.create(payload);
+  if (!item) {
+    res.status(404).json({ success: false, message: 'Process step not found' });
+    return;
+  }
+  await triggerFrontendRevalidation(['/', '/process']);
+  res.json({ success: true, item });
+}
+
+export async function deleteProcessStep(req: Request, res: Response): Promise<void> {
+  await ProcessStep.findByIdAndDelete(req.params.id);
+  await triggerFrontendRevalidation(['/', '/process']);
+  res.json({ success: true });
 }
 
 // --- REDIRECTS ---
