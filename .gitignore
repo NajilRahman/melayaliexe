@@ -25,3 +25,8 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Scratch caches & raw source video keyframes
+__pycache__/
+*.pyc
+video/

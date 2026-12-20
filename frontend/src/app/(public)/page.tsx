@@ -12,7 +12,8 @@ import {
 } from '@/lib/types';
 import { buildFaqSchema, buildOrganizationSchema } from '@/lib/seo-schema';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { HeroVibeSection } from '@/components/public/HeroVibeSection';
+import { ClayScrollCinema } from '@/components/public/ClayScrollCinema';
+import { ConceptShowcaseSwitcher } from '@/components/public/ConceptShowcaseSwitcher';
 import { ProjectHardwareStage } from '@/components/public/DeviceMockups';
 import { ChayaEstimator } from '@/components/public/ChayaEstimator';
 import { LeadCaptureForm } from '@/components/public/LeadCaptureForm';
@@ -79,8 +80,8 @@ export default async function HomePage() {
         }}
       />
 
-      {/* 01 — Interactive Laptop Hero */}
-      <HeroVibeSection settings={settings} />
+      {/* 01 — Scroll-Scrubbed 3D Clay Cinema Hero */}
+      <ClayScrollCinema settings={settings} />
 
       {/* 02 — Concise Freelance Pricing Grid */}
       <section id="services" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -197,6 +198,8 @@ export default async function HomePage() {
               </Link>
             </div>
           </RevealBlock>
+
+          <ConceptShowcaseSwitcher showcases={settings?.heroShowcases} />
 
           <GsapStaggerGroup className="grid gap-6 md:grid-cols-2">
             {projects.slice(0, 4).map((project) => {

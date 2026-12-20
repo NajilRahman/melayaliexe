@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectCategory, ProjectItem } from '@/lib/types';
 import { ProjectHardwareStage } from './DeviceMockups';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
@@ -18,11 +22,42 @@ const CATEGORIES: Array<'All' | ProjectCategory> = [
 export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
   const reduced = useReducedMotion();
+  const gridRef = useRef<HTMLDivElement | null>(null);
 
   const filtered = useMemo(() => {
     if (activeCategory === 'All') return projects;
     return projects.filter((p) => p.category === activeCategory);
   }, [projects, activeCategory]);
+
+  // Subtle depth differential scrub across staggered asymmetric showcase grid
+  useEffect(() => {
+    if (reduced || !gridRef.current) return;
+    const cards = gridRef.current.querySelectorAll<HTMLElement>('[data-parallax-card]');
+    if (!cards.length) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      cards.forEach((card, idx) => {
+        const isEven = idx % 2 === 0;
+        gsap.fromTo(
+          card,
+          { y: isEven ? 16 : -14 },
+          {
+            y: isEven ? -16 : 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, [filtered, reduced]);
 
   return (
     <div className="space-y-10">
@@ -58,13 +93,14 @@ export function WorkExplorer({ projects }: { projects: ProjectItem[] }) {
       </div>
 
       <AnimatePresence mode="popLayout">
-        <div className="grid gap-7 lg:gap-8 md:grid-cols-12 perspective-stage">
+        <div ref={gridRef} className="grid gap-7 lg:gap-8 md:grid-cols-12 perspective-stage">
           {filtered.map((project, index) => {
             const isWide = index % 3 === 0;
             const shortTitle = project.title.split('—')[0]?.trim() || project.title;
             return (
               <motion.article
                 key={project.slug}
+                data-parallax-card="true"
                 layout={!reduced}
                 initial={
                   reduced

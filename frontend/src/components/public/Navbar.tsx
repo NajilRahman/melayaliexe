@@ -51,19 +51,19 @@ export function Navbar({ instagramUrl }: { instagramUrl?: string }) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2.5 lg:gap-3 shrink-0">
           <a
             href={instagramUrl || 'https://www.instagram.com/malayali.exe/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono text-neutral-300 hover:text-brand-lime transition-colors px-2 py-1"
+            className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-mono text-neutral-300 hover:text-brand-lime transition-colors px-2 py-1"
           >
             @malayali.exe
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
           <Link
             href="/contact"
-            className="clay-lime clay-press inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold"
+            className="clay-lime clay-press inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold"
           >
             Start Build
           </Link>
