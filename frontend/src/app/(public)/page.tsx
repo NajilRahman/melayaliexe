@@ -16,7 +16,8 @@ import { HeroVibeSection } from '@/components/public/HeroVibeSection';
 import { ProjectHardwareStage } from '@/components/public/DeviceMockups';
 import { ChayaEstimator } from '@/components/public/ChayaEstimator';
 import { LeadCaptureForm } from '@/components/public/LeadCaptureForm';
-import { RevealBlock } from '@/components/motion/MotionPrimitives';
+import { ClayStoryScroller } from '@/components/public/ClayStoryScroller';
+import { GsapStaggerGroup, RevealBlock } from '@/components/motion/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -98,7 +99,7 @@ export default async function HomePage() {
           </div>
         </RevealBlock>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <GsapStaggerGroup className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {packages.map((service, idx) => {
             const isHeroTier = idx === 1;
             return (
@@ -160,10 +161,13 @@ export default async function HomePage() {
               </div>
             );
           })}
-        </div>
+        </GsapStaggerGroup>
       </section>
 
-      {/* 03 — Selected Work (Clay Stage Multi-Device Showcase) */}
+      {/* 03 — Pinned GSAP ScrollTrigger Clay Storytelling Film */}
+      <ClayStoryScroller />
+
+      {/* 04 — Selected Work (Clay Stage Multi-Device Showcase) */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -255,7 +259,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <GsapStaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {disciplines.map((d) => (
             <Link
               key={d.slug}
@@ -275,7 +279,7 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
-        </div>
+        </GsapStaggerGroup>
       </section>
 
       {/* 05 — Interactive Project Estimator */}
