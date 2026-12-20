@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Save, KeyRound, Loader2, Plus, Trash2 } from 'lucide-react';
+import { Save, KeyRound, Plus, Trash2 } from 'lucide-react';
+import { AdminCardsSkeleton } from '@/components/ui/ClaySkeleton';
 import { clientApi } from '@/lib/api';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { ImageUploadInput } from '@/components/admin/ImageUploadInput';
@@ -61,9 +62,7 @@ export default function AdminSettingsPage() {
       subtitle="Manage Malayali.exe global contact info, Hero laptop concepts, testimonials & password"
     >
       {loading || !settings ? (
-        <div className="flex items-center gap-2 text-sm text-brand-slate py-10">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading settings...
-        </div>
+        <AdminCardsSkeleton label="Loading studio settings..." />
       ) : (
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           <form

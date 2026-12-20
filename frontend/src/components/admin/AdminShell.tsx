@@ -11,12 +11,12 @@ import {
   Settings,
   LogOut,
   ExternalLink,
-  Loader2,
   Menu,
   X,
 } from 'lucide-react';
 import { clientApi } from '@/lib/api';
 import { BrandLogo } from '@/components/public/BrandLogo';
+import { LogoSpinner } from '@/components/ui/LogoSpinner';
 
 interface AdminUserInfo {
   userId: string;
@@ -82,10 +82,12 @@ export function AdminShell({
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-brand-canvas">
-        <div className="flex items-center gap-3 text-sm font-mono text-brand-slate">
-          <Loader2 className="h-5 w-5 animate-spin text-brand-olive" />
-          Authenticating Malayali.exe Admin...
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F7F1] px-4">
+        <div className="clay-card rounded-[28px] px-7 py-6 flex flex-col items-center gap-3 text-center">
+          <LogoSpinner size="lg" tone="light" />
+          <span className="text-xs font-mono text-brand-slate">
+            Authenticating Malayali.exe Admin...
+          </span>
         </div>
       </div>
     );

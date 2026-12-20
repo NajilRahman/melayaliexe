@@ -8,11 +8,11 @@ import {
   AlertCircle,
   Trash2,
   Save,
-  Loader2,
   X,
 } from 'lucide-react';
 import { clientApi } from '@/lib/api';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminCardsSkeleton } from '@/components/ui/ClaySkeleton';
 import { ImageUploadInput } from '@/components/admin/ImageUploadInput';
 import {
   BlogPostItem,
@@ -475,9 +475,7 @@ export default function AdminCmsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-sm text-brand-slate py-10">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading CMS records...
-        </div>
+        <AdminCardsSkeleton label="Loading CMS records..." />
       ) : tab === 'estimator' && estimator ? (
         <form onSubmit={handleSaveEstimator} className="space-y-6 text-xs">
           <div className="clay-card rounded-[28px] p-6 space-y-4">

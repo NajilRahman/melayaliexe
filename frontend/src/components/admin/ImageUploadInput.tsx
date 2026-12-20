@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Upload, Loader2 } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { clientApi } from '@/lib/api';
+import { LogoSpinner } from '@/components/ui/LogoSpinner';
 
 export function ImageUploadInput({
   label,
@@ -55,7 +56,7 @@ export function ImageUploadInput({
           className="flex-1 rounded-xl border border-brand-border px-3 py-2 font-mono text-[11px]"
         />
         <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-brand-border bg-brand-canvas px-3 py-2 text-[11px] font-semibold hover:border-brand-olive shrink-0">
-          {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
+          {uploading ? <LogoSpinner size="xs" tone="light" /> : <Upload className="h-3.5 w-3.5" />}
           {uploading ? 'Uploading...' : 'Upload'}
           <input
             type="file"

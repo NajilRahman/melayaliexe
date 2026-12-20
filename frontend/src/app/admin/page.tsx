@@ -10,10 +10,10 @@ import {
   FileCheck2,
   ArrowRight,
   AlertCircle,
-  Loader2,
 } from 'lucide-react';
 import { clientApi } from '@/lib/api';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminDashboardSkeleton } from '@/components/ui/ClaySkeleton';
 import { LeadItem } from '@/lib/types';
 
 interface OverviewResponse {
@@ -77,9 +77,7 @@ export default function AdminOverviewPage() {
       }
     >
       {loading ? (
-        <div className="flex items-center gap-2 text-sm text-brand-slate py-10">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading dashboard metrics...
-        </div>
+        <AdminDashboardSkeleton />
       ) : !summary ? (
         <p className="text-sm text-red-600">Could not load analytics.</p>
       ) : (

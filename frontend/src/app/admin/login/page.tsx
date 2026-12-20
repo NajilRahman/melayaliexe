@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Lock, Loader2, ArrowLeft } from 'lucide-react';
+import { Lock, ArrowLeft } from 'lucide-react';
 import { clientApi } from '@/lib/api';
 import { BrandLogo } from '@/components/public/BrandLogo';
+import { LogoSpinner } from '@/components/ui/LogoSpinner';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -94,7 +95,7 @@ export default function AdminLoginPage() {
               disabled={loading}
               className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-extrabold disabled:opacity-60"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {loading ? <LogoSpinner size="xs" tone="light" /> : null}
               {loading ? 'Signing in...' : 'Launch Admin Panel'}
             </button>
           </form>

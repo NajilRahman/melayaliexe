@@ -4,13 +4,13 @@ import React, { useMemo, useState } from 'react';
 import {
   Check,
   ArrowRight,
-  Loader2,
   CheckCircle2,
   Zap,
   ReceiptText,
 } from 'lucide-react';
 import { clientApi } from '@/lib/api';
 import { EstimatorConfigItem } from '@/lib/types';
+import { LogoSpinner } from '@/components/ui/LogoSpinner';
 
 const DEFAULT_CONFIG: EstimatorConfigItem = {
   headline: 'Configure your build in 30 seconds.',
@@ -553,7 +553,7 @@ export function ChayaEstimator({
                     disabled={submitting}
                     className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-extrabold"
                   >
-                    {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {submitting ? <LogoSpinner size="xs" tone="light" /> : null}
                     {submitting ? 'Saving Estimate...' : 'Request Project Roadmap'}
                     <ArrowRight className="h-4 w-4" />
                   </button>

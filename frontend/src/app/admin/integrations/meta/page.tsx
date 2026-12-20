@@ -8,12 +8,12 @@ import {
   RefreshCw,
   ShieldCheck,
   DownloadCloud,
-  Loader2,
   Plus,
   Trash2,
 } from 'lucide-react';
 import { clientApi, getApiBase } from '@/lib/api';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminCardsSkeleton } from '@/components/ui/ClaySkeleton';
 
 interface MetaFormItem {
   formId: string;
@@ -186,9 +186,7 @@ export default function MetaIntegrationPage() {
       }
     >
       {loading || !config ? (
-        <div className="flex items-center gap-2 text-sm text-brand-slate py-10">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading Meta integration hub...
-        </div>
+        <AdminCardsSkeleton label="Loading Meta integration hub..." />
       ) : (
         <div className="space-y-8">
           {statusMsg && (

@@ -15,10 +15,10 @@ import {
   AlertTriangle,
   LayoutGrid,
   List,
-  Loader2,
 } from 'lucide-react';
 import { clientApi, getApiBase } from '@/lib/api';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminTableSkeleton } from '@/components/ui/ClaySkeleton';
 import { LeadItem } from '@/lib/types';
 
 const STATUS_COLUMNS: Array<{ id: LeadItem['status']; label: string }> = [
@@ -279,9 +279,7 @@ export default function AdminLeadsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-sm text-brand-slate py-12">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading CRM inbox...
-        </div>
+        <AdminTableSkeleton label="Loading CRM inbox..." />
       ) : viewMode === 'table' ? (
         <div className="clay-card-sm rounded-[24px] overflow-hidden">
           <div className="overflow-x-auto">

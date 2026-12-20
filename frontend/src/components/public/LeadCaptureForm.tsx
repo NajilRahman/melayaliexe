@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, Loader2, Send, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Send, MessageCircle } from 'lucide-react';
+import { LogoSpinner } from '@/components/ui/LogoSpinner';
 import { clientApi } from '@/lib/api';
 
 const KERALA_DISTRICTS = [
@@ -242,7 +243,7 @@ export function LeadCaptureForm({
         disabled={loading}
         className="clay-lime clay-press w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold disabled:opacity-60"
       >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+        {loading ? <LogoSpinner size="xs" tone="light" /> : <Send className="h-4 w-4" />}
         {loading ? 'Sending...' : 'Send Project Brief'}
       </button>
     </form>

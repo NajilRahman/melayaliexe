@@ -4,6 +4,7 @@ import { LocationItem, ServiceItem, SiteSettingsItem } from '@/lib/types';
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
 import { WhatsAppFloat } from '@/components/public/WhatsAppFloat';
+import { SplashScreen } from '@/components/public/SplashScreen';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -15,6 +16,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
   return (
     <SmoothScrollProvider>
+      <SplashScreen />
       <div className="min-h-screen flex flex-col bg-brand-canvas text-brand-ink">
         <Navbar instagramUrl={data?.settings?.instagramUrl} />
         <main className="flex-1">{children}</main>

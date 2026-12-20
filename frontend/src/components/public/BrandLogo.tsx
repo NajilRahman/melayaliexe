@@ -3,22 +3,31 @@ import React from 'react';
 export function BrandLogo({
   theme = 'dark',
   showSubtitle = false,
+  size = 'md',
 }: {
   theme?: 'dark' | 'light';
   showSubtitle?: boolean;
+  size?: 'sm' | 'md' | 'lg';
 }) {
+  const dim =
+    size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-11 w-11' : 'h-9 w-9 sm:h-10 sm:w-10';
+
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
       <div
-        className={`h-9 w-9 rounded-2xl flex items-center justify-center transition-transform hover:scale-105 ${
+        className={`${dim} shrink-0 rounded-full overflow-hidden bg-[#090A09] p-[1px] transition-transform duration-300 hover:scale-105 ${
           theme === 'dark'
-            ? 'bg-[#20241F] border border-white/10 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.45)]'
-            : 'bg-[#171A16] border border-black/10'
+            ? 'shadow-[0_4px_12px_rgba(0,0,0,0.45)] ring-1 ring-white/15'
+            : 'shadow-[0_4px_12px_rgba(18,22,18,0.18)] ring-1 ring-black/10'
         }`}
       >
-        <span className="font-mono text-[11px] font-bold tracking-tight text-white">
-          m<span className="text-brand-lime">.exe</span>
-        </span>
+        <img
+          src="/icon-192.png"
+          alt="മലയാളി.exe"
+          width={44}
+          height={44}
+          className="h-full w-full rounded-full object-cover scale-[1.03]"
+        />
       </div>
       <div className="flex flex-col leading-none">
         <div className="flex items-baseline gap-0.5 text-lg font-extrabold tracking-tight">

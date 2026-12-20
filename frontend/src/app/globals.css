@@ -131,3 +131,60 @@ body {
 .preserve-3d {
   transform-style: preserve-3d;
 }
+
+
+@keyframes logoOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clayShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.logo-orbit-spin {
+  animation: logoOrbit 1.05s linear infinite;
+}
+
+.clay-skeleton {
+  background: linear-gradient(
+    90deg,
+    #e8ebe2 0%,
+    #f3f5ee 45%,
+    #e8ebe2 90%
+  );
+  background-size: 200% 100%;
+  animation: clayShimmer 1.6s ease-in-out infinite;
+}
+
+.clay-skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    #1c201b 0%,
+    #272c25 45%,
+    #1c201b 90%
+  );
+  background-size: 200% 100%;
+  animation: clayShimmer 1.6s ease-in-out infinite;
+}
+
+html[data-splash='done'] .splash-curtain {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-orbit-spin,
+  .clay-skeleton,
+  .clay-skeleton-dark {
+    animation: none !important;
+  }
+}
